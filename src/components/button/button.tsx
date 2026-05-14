@@ -1,10 +1,9 @@
 import React from 'react'
-import { Button as AntButton, ButtonProps as AntButtonProps } from 'antd'
-
-import { tool } from '../../utils'
+import { Button as AntButton } from 'antd'
+import type { ButtonProps as AntButtonProps } from 'antd'
 
 export interface ButtonProps extends Partial<AntButtonProps> {
-  onClick?: () => Promise<any> | any
+  onClick?: () => Promise<void> | void
 }
 
 export const Button = (props: ButtonProps) => {
@@ -17,15 +16,17 @@ export const Button = (props: ButtonProps) => {
       loading={loading}
       {...prop}
       onClick={() => {
-        if (props?.onClick && tool.isAsyncFunction(props?.onClick)) {
+        if (props?.onClick && $.utils.tool.isAsyncFunction(props?.onClick)) {
           setLoading(true)
 
-          props?.onClick?.()?.finally(() => {
+          void Promise.resolve(props?.onClick?.()).finally(() => {
             setLoading(false)
           })
-        } else {
-          props?.onClick?.()
+
+          return
         }
+
+        props?.onClick?.()
       }}
     >
       {children}

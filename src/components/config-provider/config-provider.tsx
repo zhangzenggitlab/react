@@ -1,8 +1,9 @@
-import { ConfigProvider as AntConfigProvider, ConfigProviderProps as AntConfigProviderProps } from 'antd'
+import { ConfigProvider as AntConfigProvider } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
 import dayjs from 'dayjs'
-
 import 'dayjs/locale/zh-cn'
+
+import type { ConfigProviderProps as AntConfigProviderProps } from 'antd'
 
 dayjs.locale('zh-cn')
 type ConfigProviderProps = BaseComponent & AntConfigProviderProps

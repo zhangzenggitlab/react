@@ -1,10 +1,11 @@
 import React from 'react'
 import clsx from 'clsx'
-import { Form, FormProps as AntFormProps } from 'antd'
+import { Form, type FormProps as AntFormProps } from 'antd'
+
 import { css } from '@emotion/css'
 
-import { Button } from '../..//components'
-import { useAddEventListener } from '../../hooks/use-add-event-listener'
+import { Button } from '@/components'
+import { useAddEventListener } from '@/common/hooks/use-add-event-listener'
 
 export interface FormProps extends AntFormProps {
   children?: React.ReactNode
