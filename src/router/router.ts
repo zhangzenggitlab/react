@@ -1,6 +1,9 @@
 import type { ComponentType } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router'
 
+import BaseLogin from '@/base/login'
+import BaseHome from '@/base/home'
+
 type PageModule = {
   default: ComponentType
 }
@@ -17,7 +20,17 @@ type RouteModule = {
 
 const modules = import.meta.glob<RouteModule>('@/pages/**/routes.tsx', { eager: true })
 
-export const router = createBrowserRouter(lazyLoad())
+export const router = createBrowserRouter([
+  {
+    path: '/login',
+    Component: BaseLogin,
+  },
+  {
+    path: '/home',
+    Component: BaseHome,
+    children: lazyLoad(),
+  },
+])
 
 function lazyLoad(): RouteObject[] {
   return Object.values(modules).flatMap(({ default: routes }) => transformRoutes(routes))

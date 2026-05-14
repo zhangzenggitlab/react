@@ -1,15 +1,8 @@
 const routes: RouterConfig[] = [
   {
-    title: '登录',
-    path: '/login',
-    component: import('@/pages/login'),
-    children: [
-      {
-        title: '登录',
-        path: '/login/home',
-        component: import('@/pages/home'),
-      },
-    ],
+    title: 'Dashboard',
+    path: '/home/dashboard',
+    component: import('@/pages/dashboard'),
   },
 ]
 
