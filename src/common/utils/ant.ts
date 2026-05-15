@@ -1,21 +1,4 @@
-import { TableColumnProps } from 'antd'
-
-import React from 'react'
-import { RenderedCell } from 'rc-table/lib/interface'
-
-import * as tool from './tool'
-
-export interface AntTableColumnsProps<T = any> extends Omit<TableColumnProps, 'render'> {
-  /**
-   * 日期类型则进行格式化
-   * date:完整显示
-   * day：精确到天
-   * year:精确到年
-   * mouth:精确到月
-   */
-  valueType?: 'date' | 'day' | 'year' | 'mouth' | 'mm' | 'ss'
-  render?: (value: any, record: T, index: number) => React.ReactNode | RenderedCell<any>
-}
+import type { TreeNodeProps, MenuProps } from 'antd'
 
 /**
  * AntTableColumn 处理
@@ -23,7 +6,7 @@ export interface AntTableColumnsProps<T = any> extends Omit<TableColumnProps, 'r
  * T 泛型一般传递render第二个参数对象的ts类型
  */
 export const AntTableColumns = <T>(columns: AntTableColumnsProps<T>[]) => {
-  const column: AntTableColumnsProps[] = []
+  const column: AntTableColumnsProps<T>[] = []
 
   for (const e of columns) {
     if (e.render) {
@@ -38,7 +21,7 @@ export const AntTableColumns = <T>(columns: AntTableColumnsProps<T>[]) => {
         ...e,
         render: (val) => {
           if (!val) return '-'
-          if (e.valueType) return returnByValueType(e.valueType, val)
+          if (e.valueType) return returnByValueType(e.valueType, val as number)
           return val
         },
       })
@@ -58,22 +41,22 @@ export function returnByValueType(type: AntTableColumnsProps['valueType'], str: 
 
   switch (type) {
     case 'mm':
-      val = tool.formatDate(str, 'YYYY-MM-dd hh:mm')
+      val = $.utils.date.formatDate(str, 'YYYY-MM-dd hh:mm')
       break
     case 'ss':
-      val = tool.formatDate(str, 'YYYY-MM-dd hh:mm')
+      val = $.utils.date.formatDate(str, 'YYYY-MM-dd hh:mm')
       break
     case 'date':
-      val = tool.formatDate(str, 'YYYY-MM-dd hh:mm:ss')
+      val = $.utils.date.formatDate(str, 'YYYY-MM-dd hh:mm:ss')
       break
     case 'day':
-      val = tool.formatDate(str, 'YYYY-MM-dd')
+      val = $.utils.date.formatDate(str, 'YYYY-MM-dd')
       break
     case 'mouth':
-      val = tool.formatDate(str, 'YYYY-MM')
+      val = $.utils.date.formatDate(str, 'YYYY-MM')
       break
     case 'year':
-      val = tool.formatDate(str, 'YYYY')
+      val = $.utils.date.formatDate(str, 'YYYY')
       break
     default:
       break
@@ -87,6 +70,18 @@ export function returnByValueType(type: AntTableColumnsProps['valueType'], str: 
  * @param inputValue
  * @param treeNode
  */
-export function filterTreeNode(inputValue: string, treeNode: any) {
-  return treeNode.title.indexOf(inputValue) > -1
+export function filterTreeNode(inputValue: string, treeNode: TreeNodeProps) {
+  return (treeNode.title as string).indexOf(inputValue) > -1
+}
+
+/** 将路由转换为antd菜单 */
+export function routeConvertAntdMenu(routes: RouterConfig[]): MenuProps['items'] {
+  if (!routes.length) return []
+
+  return routes.map((route) => ({
+    key: route.path,
+    label: route.title,
+    ...(route.icon ? { icon: route.icon } : {}),
+    ...(route.children?.length ? { children: routeConvertAntdMenu(route.children) ?? [] } : {}),
+  }))
 }

@@ -1,96 +1,46 @@
-import { Breadcrumb, Menu } from 'antd'
-import type { MenuProps } from 'antd'
-import { useState } from 'react'
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import {
-  DashboardOutlined,
-  HomeOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  SettingOutlined,
-} from '@ant-design/icons'
+import React from 'react'
+import { LeftOutlined, RightOutlined } from '@ant-design/icons'
+import { Outlet } from 'react-router-dom'
 
 import logo from '@/assets/logo.svg'
-
-const menuItems: MenuProps['items'] = [
-  {
-    key: '/home',
-    label: '欢迎',
-    icon: <HomeOutlined />,
-  },
-  {
-    key: 'manage',
-    label: '管理页',
-    icon: <SettingOutlined />,
-    children: [
-      {
-        key: '/home/manage',
-        label: '管理页',
-      },
-    ],
-  },
-  {
-    key: '/home/dashboard',
-    label: 'Dashboard',
-    icon: <DashboardOutlined />,
-  },
-]
+import BaseMenu from '@/base/menu'
+import LayoutBreadcrumb from '../breadcrumb'
 
 /** 左右布局 */
 export function LeftRightLayout() {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const [collapsed, setCollapsed] = useState(false)
-
-  function handleMenuClick({ key }: { key: string }) {
-    if (key.startsWith('/')) {
-      navigate(key)
-    }
-  }
+  const [collapsed, setCollapsed] = React.useState(true)
 
   return (
     <div className="relative flex h-full">
       <aside
         className={`flex h-full shrink-0 flex-col border-r border-[rgba(5,5,5,0.06)] transition-all duration-200 ${
-          collapsed ? 'w-20' : 'w-64'
+          collapsed ? 'w-[64px]' : 'w-64'
         }`}
       >
         <div className="flex h-14 border-b border-[rgba(5,5,5,0.06)] items-center gap-3 px-4">
           <img src={logo} alt="logo" className="size-6" />
-          {!collapsed && <strong className="text-base text-gray-800">Ant Design Pro</strong>}
+          {!collapsed && <strong className="text-base text-gray-800">{title}</strong>}
         </div>
 
-        <Menu
-          className="flex-1 "
-          inlineCollapsed={collapsed}
-          items={menuItems}
-          mode="inline"
-          selectedKeys={[location.pathname]}
-          onClick={handleMenuClick}
-        />
+        <BaseMenu className="flex-1" collapsed={collapsed} />
       </aside>
       <button
         aria-label={collapsed ? '展开菜单' : '收起菜单'}
-        className={`absolute top-4 z-10 flex h-8 w-8 items-center justify-center rounded border border-[rgba(5,5,5,0.06)] bg-white text-[rgba(0,0,0,0.65)] shadow-sm transition-all duration-200 hover:text-[#1677ff] ${
-          collapsed ? 'left-20 -translate-x-1/2' : 'left-64 -translate-x-1/2'
+        className={`cursor-pointer absolute top-4 z-10 flex h-6 w-6 items-center justify-center rounded-full shadow-sm border-[rgba(5,5,5,0.12)] bg-white text-[rgba(0,0,0,0.45)] transition-all duration-200 hover:border-[rgba(5,5,5,0.2)] hover:text-[rgba(0,0,0,0.65)] ${
+          collapsed ? 'left-[64px] -translate-x-1/2' : 'left-64 -translate-x-1/2'
         }`}
         onClick={() => setCollapsed((value) => !value)}
         type="button"
       >
-        {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+        {collapsed ? (
+          <RightOutlined className="text-[10px] leading-none" />
+        ) : (
+          <LeftOutlined className="text-[10px] leading-none" />
+        )}
       </button>
 
       <main className="min-w-0 flex-1 p-6">
-        <Breadcrumb
-          items={[
-            {
-              title: '表单页',
-            },
-            {
-              title: '基础表单',
-            },
-          ]}
-        />
+        <LayoutBreadcrumb />
         <Outlet />
       </main>
     </div>

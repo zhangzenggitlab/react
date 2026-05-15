@@ -1,4 +1,4 @@
-import { Table as AntTable, TableColumnProps as AntTableColumnProps, TableProps as AntTableProps } from 'antd'
+import { Table as AntTable, type TableColumnProps as AntTableColumnProps, type TableProps as AntTableProps } from 'antd'
 
 export interface TableProps extends AntTableProps {
   key?: string

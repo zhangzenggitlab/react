@@ -1,7 +1,7 @@
 import React from 'react'
 import clsx from 'clsx'
 import { Form, type FormProps as AntFormProps } from 'antd'
-
+import { DownOutlined } from '@ant-design/icons'
 import { css } from '@emotion/css'
 
 import { Button } from '@/components'
@@ -43,14 +43,14 @@ export const FilterForm = (props: FormProps) => {
 
   return (
     <div
-      className={clsx(filterForm, 'flex between ovh p-x-24 p-y-4 width ovh relative ')}
+      className={clsx(filterForm, 'flex justify-between overflow-hidden p-x-24 p-y-4 w-full relative ')}
       style={{ height: collapsed ? rowHeight + 'px' : 'auto' }}
       ref={filterFormRef}
     >
-      <Form {...prop} className="filter-form flex gap-24 wrap">
+      <Form {...prop} className="filter-form flex gap-4 flex-wrap">
         {children}
       </Form>
-      <div className={clsx(collapsed ? filterForm : 'absolute filter-form-control', 'flex gap-10')}>
+      <div className={clsx(collapsed ? filterForm : 'absolute filter-form-control', 'flex gap-2')}>
         <Button
           type="primary"
           onClick={() => {
@@ -74,8 +74,16 @@ export const FilterForm = (props: FormProps) => {
             onClick={() => {
               setCollapsed(!collapsed)
             }}
+            className="filter-form-expand-btn"
           >
             {collapsed ? '展开' : '收起'}
+            <DownOutlined
+              className="filter-form-expand-icon"
+              style={{
+                transform: `rotate(${collapsed ? 0 : 180}deg)`,
+                transition: 'transform 0.2s',
+              }}
+            />
           </Button>
         )}
       </div>
@@ -95,5 +103,17 @@ const filterForm = css`
 
   .ant-form-item:last-child {
     padding-right: 200px;
+  }
+
+  .filter-form-expand-btn {
+    padding-inline: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .filter-form-expand-icon {
+    margin-left: 4px;
+    font-size: 10px;
+    color: #1677ff;
   }
 `

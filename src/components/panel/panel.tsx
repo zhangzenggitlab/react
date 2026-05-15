@@ -24,8 +24,8 @@ export const Panel = React.forwardRef((props, ref) => {
 
   return (
     <div className={clsx('panel', className)} ref={ref}>
-      <div style={{ color: colorTextHeading, fontSize: fontSizeXL }}>{title}</div>
-      <div>{children}</div>
+      {title && <div style={{ color: colorTextHeading, fontSize: fontSizeXL }}>{title}</div>}
+      {children}
     </div>
   )
 }) as PanelType

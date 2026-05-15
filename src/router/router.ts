@@ -26,7 +26,7 @@ export const router = createBrowserRouter([
     Component: BaseLogin,
   },
   {
-    path: '/home',
+    path: '/',
     Component: BaseHome,
     children: lazyLoad(),
   },

@@ -13,6 +13,7 @@ const ConfigProvider = (props: ConfigProviderProps) => {
   return (
     <AntConfigProvider
       locale={zhCN}
+      variant="filled"
       theme={lightTheme}
       {...props}
     >

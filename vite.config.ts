@@ -15,6 +15,7 @@ export default defineConfig(({ mode }) => {
   return {
     server: {
       port: 3000,
+      open: true,
     },
     define: { title: JSON.stringify(env.VITE_TITLE), description: JSON.stringify(env.VITE_DESCRIPTION) },
     resolve: {

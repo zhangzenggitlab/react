@@ -1,5 +1,7 @@
 import * as common from '@/common'
 import type { JSX } from 'react/jsx-dev-runtime'
+import type { RenderedCell } from '@rc-component/table/lib/interface'
+import type { TableColumnType } from 'antd'
 
 declare global {
   const $: typeof common
@@ -22,9 +24,18 @@ declare global {
     /** 路由路径 */
     path: string
     /** 路由组件 */
-    component: Promise<{ default: React.FC }>
+    component?: Promise<{ default: React.FC }>
+    /** 路由图标 */
+    icon?: React.ReactNode
     /** 子路由 */
     children?: RouterConfig[]
+    /** 路由元信息 */
+    meta?: RouterConfigMeta
+  }
+
+  type RouterConfigMeta = {
+    /** 是否显示面包屑（默认显示） */
+    hideBreadcrumb?: boolean
   }
 
   interface BaseFc<B, P> extends React.FC<P & B & BasePage> {
@@ -51,8 +62,18 @@ declare global {
   export interface BaseComponent {
     className?: string
     style?: React.CSSProperties
-    children?: JSX.Element | string | React.ReactNode
+    children?: React.ReactNode
+  }
 
-    [key: string]: unknown
+  export interface AntTableColumnsProps<T = unknown> extends Omit<TableColumnType<T>, 'render'> {
+    /**
+     * 日期类型则进行格式化
+     * date:完整显示
+     * day：精确到天
+     * year:精确到年
+     * mouth:精确到月
+     */
+    valueType?: 'date' | 'day' | 'year' | 'mouth' | 'mm' | 'ss'
+    render?: (value: unknown, record: T, index: number) => React.ReactNode | RenderedCell<T>
   }
 }

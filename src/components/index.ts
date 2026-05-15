@@ -1,11 +1,14 @@
 export * from './config-provider'
 export * from './button'
+export * from './table'
+export * from './spin'
+export * from './panel'
+export * from './chart'
 // export * from './filter-form'
 // export * from './skeleton'
-// export * from './spin'
-// export * from './panel'
+//
 // export * from './drawer'
-// export * from './table'
+//
 // export * from './modal'
 // export * from './tag'
 // export * from './area-city/area-city'

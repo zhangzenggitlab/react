@@ -4,8 +4,8 @@ import clsx from 'clsx'
 
 export interface PanelItemProps extends BaseComponent {
   loading?: boolean
-  rightNodes?: JSX.Element | string | null
-  title?: string
+  rightNodes?: React.ReactNode | string | null
+  title?: string | React.ReactNode
 }
 
 export const PanelItem = (props: PanelItemProps) => {
@@ -23,7 +23,7 @@ export const PanelItem = (props: PanelItemProps) => {
         boxShadow: boxShadowTertiary,
       }}
     >
-      <div className="title flex between">
+      <div className="title flex justify-between">
         <span style={{ fontSize: fontSizeLG }}>{title}</span>
         <span>{rightNodes}</span>
       </div>
