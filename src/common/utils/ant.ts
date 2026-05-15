@@ -78,10 +78,19 @@ export function filterTreeNode(inputValue: string, treeNode: TreeNodeProps) {
 export function routeConvertAntdMenu(routes: RouterConfig[]): MenuProps['items'] {
   if (!routes.length) return []
 
-  return routes.map((route) => ({
-    key: route.path,
-    label: route.title,
-    ...(route.icon ? { icon: route.icon } : {}),
-    ...(route.children?.length ? { children: routeConvertAntdMenu(route.children) ?? [] } : {}),
-  }))
+  return routes.reduce<NonNullable<MenuProps['items']>>((menuItems, route) => {
+    // hideAside=true 的路由不出现在左侧菜单
+    if (route.meta?.hideAside) return menuItems
+
+    const children = route.children?.length ? routeConvertAntdMenu(route.children) : undefined
+
+    menuItems.push({
+      key: route.path,
+      label: route.title,
+      ...(route.icon ? { icon: route.icon } : {}),
+      ...(children?.length ? { children } : {}),
+    })
+
+    return menuItems
+  }, [])
 }

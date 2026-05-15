@@ -36,6 +36,8 @@ declare global {
   type RouterConfigMeta = {
     /** 是否显示面包屑（默认显示） */
     hideBreadcrumb?: boolean
+    /** 是否显示侧边栏（默认显示） */
+    hideAside?: boolean
   }
 
   interface BaseFc<B, P> extends React.FC<P & B & BasePage> {
@@ -75,5 +77,13 @@ declare global {
      */
     valueType?: 'date' | 'day' | 'year' | 'mouth' | 'mm' | 'ss'
     render?: (value: unknown, record: T, index: number) => React.ReactNode | RenderedCell<T>
+  }
+
+  /** 分页接口类型 */
+  type RequestPage<T = unknown> = {
+    total: number
+    page: number
+    pageSize: number
+    list: T[]
   }
 }

@@ -1,10 +1,9 @@
 import React from 'react'
-import { Modal as AntModal, ModalProps as AntModalProps } from 'antd'
-import { tool } from '../../utils'
+import { Modal as AntModal, type ModalProps as AntModalProps } from 'antd'
 
 export interface ModalProps extends Omit<AntModalProps, 'onOk'> {
   onOk?: <T>() => Promise<T | void>
-  resolve?: (...args: any) => any
+  resolve?: (...args: unknown[]) => unknown
 }
 
 export const Modal = (props: ModalProps) => {
@@ -22,7 +21,7 @@ export const Modal = (props: ModalProps) => {
   const [open, setOpen] = React.useState(true)
 
   function okCallBack() {
-    if (onOk && tool.isAsyncFunction(onOk)) {
+    if (onOk && $.utils.tool.isAsyncFunction(onOk)) {
       setConfirmLoading(true)
       return onOk?.()
         ?.then((res) => {

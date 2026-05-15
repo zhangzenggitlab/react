@@ -1,4 +1,4 @@
-import { Modal, OptionsType } from '..'
+import { Modal, type OptionsType } from '..'
 import React from 'react'
 
 type OpenModalType<T> = {
@@ -7,7 +7,7 @@ type OpenModalType<T> = {
   options: OptionsType
   render: (...args: T[]) => React.ReactNode
   renderProps?: T
-  resolve?: (...args: any) => any
+  resolve?: (...args: unknown[]) => unknown
 }
 
 export function OpenModal<T>(props: OpenModalType<T>) {

@@ -10,6 +10,22 @@ const routes: RouterConfig[] = [
         path: '/setting/user',
         component: import('@/pages/setting/user'),
       },
+      {
+        title: '新增用户',
+        path: '/setting/user/add',
+        component: import('@/pages/setting/user/add'),
+        meta: {
+          hideAside: true,
+        },
+      },
+      {
+        title: '编辑用户',
+        path: '/setting/user/edit/:id',
+        component: import('@/pages/setting/user/add'),
+        meta: {
+          hideAside: true,
+        },
+      },
     ],
     icon: <SettingOutlined />,
   },

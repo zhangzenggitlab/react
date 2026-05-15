@@ -24,7 +24,11 @@ export const Panel = React.forwardRef((props, ref) => {
 
   return (
     <div className={clsx('panel', className)} ref={ref}>
-      {title && <div style={{ color: colorTextHeading, fontSize: fontSizeXL }}>{title}</div>}
+      {title && (
+        <div style={{ color: colorTextHeading, fontSize: fontSizeXL }} className="font-semibold">
+          {title}
+        </div>
+      )}
       {children}
     </div>
   )

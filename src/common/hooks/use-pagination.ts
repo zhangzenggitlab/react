@@ -1,7 +1,7 @@
 import React from 'react'
 import type { PaginationProps, TablePaginationConfig as AntTablePaginationConfig } from 'antd'
 
-type RequestType = (...args: any) => Promise<any>
+type RequestType = (...args: unknown[]) => Promise<unknown>
 
 export interface PageProps extends PaginationProps {
   /** 立即执行传进来的函数 */
@@ -23,7 +23,7 @@ interface TablePaginationConfig extends AntTablePaginationConfig {
  */
 export const usePagination = (requestFn: RequestType) => {
   const [page, setPage] = React.useState(1)
-  const [pageSize, setPageSize] = React.useState(10)
+  const [pageSize, setPageSize] = React.useState(20)
   const [total, setTotal] = React.useState(0)
 
   const onShowSizeChange: PaginationProps['onShowSizeChange'] = (current, size) => {
