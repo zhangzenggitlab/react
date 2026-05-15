@@ -149,3 +149,5 @@ export default function User(): React.JSX.Element {
     </Panel>
   )
 }
+
+console.log('user')

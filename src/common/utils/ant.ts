@@ -79,8 +79,8 @@ export function routeConvertAntdMenu(routes: RouterConfig[]): MenuProps['items']
   if (!routes.length) return []
 
   return routes.reduce<NonNullable<MenuProps['items']>>((menuItems, route) => {
-    // hideAside=true 的路由不出现在左侧菜单
-    if (route.meta?.hideAside) return menuItems
+    // hideMenu=true 的路由不出现在左侧菜单
+    if (route.meta?.hideMenu) return menuItems
 
     const children = route.children?.length ? routeConvertAntdMenu(route.children) : undefined
 

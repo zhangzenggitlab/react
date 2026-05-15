@@ -19,18 +19,24 @@ declare global {
    * 定义的路由自动作为home的子路由
    */
   type RouterConfig = {
+    /** 路由名称 */
+    name: string
     /** 路由标题 */
     title: string
     /** 路由路径 */
     path: string
     /** 路由组件 */
-    component?: Promise<{ default: React.FC }>
+    component?: Promise<{ default: React.ComponentType }>
     /** 路由图标 */
     icon?: React.ReactNode
     /** 子路由 */
     children?: RouterConfig[]
     /** 路由元信息 */
     meta?: RouterConfigMeta
+    /** 支持抽屉形式打开的组件 */
+    drawer?: DrawerProps[]
+    /** 排序 */
+    sort?: number
   }
 
   type RouterConfigMeta = {
@@ -38,6 +44,10 @@ declare global {
     hideBreadcrumb?: boolean
     /** 是否显示侧边栏（默认显示） */
     hideAside?: boolean
+    /** 是否在左侧菜单中隐藏（默认显示） */
+    hideMenu?: boolean
+    /** 是否显示加载中（默认显示） */
+    loading?: 'skeleton' | 'spin'
   }
 
   interface BaseFc<B, P> extends React.FC<P & B & BasePage> {
@@ -77,6 +87,12 @@ declare global {
      */
     valueType?: 'date' | 'day' | 'year' | 'mouth' | 'mm' | 'ss'
     render?: (value: unknown, record: T, index: number) => React.ReactNode | RenderedCell<T>
+  }
+
+  /** 抽屉 */
+  export interface DrawerProps {
+    /** 路由name */
+    name: string
   }
 
   /** 分页接口类型 */
