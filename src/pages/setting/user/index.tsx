@@ -1,5 +1,5 @@
 import React from 'react'
-import { Form, Input, Popconfirm, Select, Tag, TreeSelect, Typography, message } from 'antd'
+import { Form, Input, Popconfirm, Select, Tag, TreeSelect, message } from 'antd'
 import { useNavigate } from 'react-router-dom'
 
 import { Button, Panel, Table, FilterForm } from '@/components'
@@ -50,10 +50,16 @@ function getUserTableColumns(actions: UserTableActions): AntTableColumnsProps[] 
         const row = record as UserRowType
         return (
           <div className="flex items-center gap-2">
-            <Typography.Link onClick={() => actions.setRole(row)}>分配角色</Typography.Link>
-            <Typography.Link onClick={() => actions.edit(row)}>编辑</Typography.Link>
+            <Button type="link" size="small" onClick={() => actions.setRole(row)}>
+              分配角色
+            </Button>
+            <Button type="link" size="small" onClick={() => actions.edit(row)}>
+              编辑
+            </Button>
             <Popconfirm title="确认删除吗？" onConfirm={() => actions.deleteUser(row)}>
-              <Typography.Link>删除</Typography.Link>
+              <Button type="text" size="small" danger>
+                删除
+              </Button>
             </Popconfirm>
           </div>
         )

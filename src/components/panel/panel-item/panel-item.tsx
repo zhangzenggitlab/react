@@ -23,10 +23,13 @@ export const PanelItem = (props: PanelItemProps) => {
         boxShadow: boxShadowTertiary,
       }}
     >
-      <div className="title flex justify-between">
-        <span style={{ fontSize: fontSizeLG }}>{title}</span>
-        <span>{rightNodes}</span>
-      </div>
+      {title ||
+        (rightNodes && (
+          <div className="title flex justify-between">
+            {title && <span style={{ fontSize: fontSizeLG }}>{title}</span>}
+            {rightNodes && <span>{rightNodes}</span>}
+          </div>
+        ))}
       {children}
     </div>
   )
