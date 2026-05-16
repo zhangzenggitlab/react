@@ -1,7 +1,28 @@
-import type { ComponentType } from 'react'
+import React from 'react'
+import { Spin } from 'antd'
+import { LoadingOutlined } from '@ant-design/icons'
 
-export const LoadingPage = <P extends object>(Component: ComponentType<P>): ComponentType<P> => {
-  const WrappedComponent = (props: P) => <Component {...props} />
-  WrappedComponent.displayName = `LoadingPage(${Component.displayName || Component.name || 'Component'})`
-  return WrappedComponent
+export const LoadingPage = (props: { Child: Promise<{ default: React.ComponentType }> }): React.ReactElement => {
+  const { Child } = props
+
+  const [element, setElement] = React.useState<React.ReactElement>(
+    <Spin spinning={true} indicator={<LoadingOutlined spin />} />
+  )
+
+  React.useEffect(() => {
+    Child.then(({ default: Component }) => {
+      if ((Component as BaseFc<unknown, unknown>).beforeEnter) {
+        setElement(<Spin spinning={true} indicator={<LoadingOutlined spin />} />)
+        ;(Component as BaseFc<unknown, unknown>).beforeEnter?.().then((res) => {
+          console.log('res', res)
+
+          setElement(<Component />)
+        })
+      } else {
+        setElement(<Component />)
+      }
+    })
+  }, [Child])
+
+  return element
 }

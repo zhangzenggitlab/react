@@ -43,13 +43,9 @@ function flattenRoutes(routes: AppRouteConfig[]): RouteObject[] {
       ? [
           {
             ...route,
-            lazy: async () => {
-              const { default: Component } = await component
-
-              return {
-                Component: LoadingPage(Component),
-              }
-            },
+            lazy: async () => ({
+              element: <LoadingPage Child={component} />,
+            }),
           } satisfies RouteObject,
         ]
       : []

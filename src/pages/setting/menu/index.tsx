@@ -1,4 +1,3 @@
-import React from 'react'
 import { Form, Input, Popconfirm, Tag, message } from 'antd'
 
 import { Button, FilterForm, Panel, Table } from '@/components'
@@ -56,7 +55,7 @@ function getMenuTableColumns(actions: MenuTableActions): AntTableColumnsProps<Me
   ]
 }
 
-function Menu(): BaseFc<unknown, { title: string }> {
+const Menu: BaseFc<unknown, { title: string }> = () => {
   const [form] = Form.useForm<FilterValuesType>()
 
   const { getData, data, loading } = $.hooks.useRequest($.api.getMenuList, {}, true)
@@ -140,8 +139,6 @@ function Menu(): BaseFc<unknown, { title: string }> {
   )
 }
 
-export default Menu
-
 Menu.beforeEnter = async () => {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -151,3 +148,5 @@ Menu.beforeEnter = async () => {
     }, 1200)
   })
 }
+
+export default Menu
