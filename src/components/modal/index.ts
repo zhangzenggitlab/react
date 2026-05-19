@@ -1,2 +1,2 @@
 export * from './modal'
-export * from './BaseModal'
+export * from './base-modal'

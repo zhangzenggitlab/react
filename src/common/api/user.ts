@@ -67,7 +67,7 @@ export const mockUsers: UserRowType[] = [
   }),
 ]
 
-export async function getUserList(args: unknown): Promise<RequestPage<unknown>> {
+export async function getUserList(args: unknown): Promise<RequestPage<UserRowType>> {
   console.log(args)
   return Promise.resolve({
     total: mockUsers.length,

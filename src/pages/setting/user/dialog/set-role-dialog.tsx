@@ -12,16 +12,8 @@ type FormValues = {
   roles: number[]
 }
 
-export class SetRoleMenuModal extends BaseModal<ModalProps> {
+class SetRoleMenuModal extends BaseModal<ModalProps, void> {
   private formRef = React.createRef<FormInstance<FormValues>>()
-
-  static async open(props: ModalProps): Promise<string[]> {
-    if (!SetRoleMenuModal.modal) {
-      SetRoleMenuModal.modal = new SetRoleMenuModal()
-    }
-
-    return SetRoleMenuModal.modal.create(props)
-  }
 
   options = {
     title: '菜单权限',
@@ -32,15 +24,15 @@ export class SetRoleMenuModal extends BaseModal<ModalProps> {
     await this.formRef.current?.validateFields()
 
     return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve(['admin'])
-      }, 1000)
+      resolve(['admin'])
     })
   }
 
-  render() {
+  render(renderProps: ModalProps) {
+    const { roles } = renderProps
+
     return (
-      <Form ref={this.formRef} initialValues={{ roles: this.props?.roles ?? [] }}>
+      <Form ref={this.formRef} initialValues={{ roles: roles ?? [] }}>
         <Form.Item name="roles" label="角色" rules={[{ required: true }]}>
           <TreeSelect
             treeData={[
@@ -65,3 +57,5 @@ export class SetRoleMenuModal extends BaseModal<ModalProps> {
     )
   }
 }
+
+export const setRoleDialog = new SetRoleMenuModal()

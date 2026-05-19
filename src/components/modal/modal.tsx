@@ -20,7 +20,7 @@ export const Modal = (props: ModalProps) => {
   const [confirmLoading, setConfirmLoading] = React.useState<boolean>(false)
   const [open, setOpen] = React.useState(true)
 
-  function okCallBack() {
+  async function okCallBack() {
     if (onOk && $.utils.tool.isAsyncFunction(onOk)) {
       setConfirmLoading(true)
       return onOk?.()
@@ -38,7 +38,7 @@ export const Modal = (props: ModalProps) => {
 
   return (
     <AntModal
-      destroyOnClose
+      destroyOnHidden
       confirmLoading={confirmLoading}
       open={open}
       children={children}
