@@ -4,8 +4,9 @@ import { Outlet, useLocation } from 'react-router-dom'
 
 import logo from '@/assets/logo.svg'
 import BaseMenu from '@/base/menu'
+import UserInfo from '@/base/user-info'
 import { menuInitialState } from '@/store/menu-store'
-import LayoutBreadcrumb from '../breadcrumb'
+import LayoutBreadcrumb from '../../breadcrumb'
 
 /** 左右布局 */
 export function LeftRightLayout() {
@@ -29,7 +30,11 @@ export function LeftRightLayout() {
             {!collapsed && <strong className="text-base text-gray-800">{title}</strong>}
           </div>
 
-          <BaseMenu className="flex-1" collapsed={collapsed} />
+          <BaseMenu className="flex-1 overflow-y-auto" collapsed={collapsed} />
+
+          <div className="shrink-0 border-t border-[rgba(5,5,5,0.06)] p-3">
+            <UserInfo collapsed={collapsed} />
+          </div>
         </aside>
       )}
       {!hideAside && (
