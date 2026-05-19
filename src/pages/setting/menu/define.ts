@@ -41,3 +41,39 @@ export const initialMenuFormValues: MenuFormValuesType = {
   status: '1',
   parentId: null,
 }
+
+export type ParentMenuTreeNodeType = {
+  id: number
+  name: string
+  parentId: number | null
+}
+
+/** 构建父级菜单树数据（仅菜单类型，编辑时排除自身及子级） */
+export function getParentMenuTreeData(
+  menus: MenuRowType[],
+  options?: { excludeId?: number }
+): ParentMenuTreeNodeType[] {
+  const excludeIds = new Set<number>()
+
+  if (options?.excludeId !== undefined) {
+    const collectDescendants = (parentId: number) => {
+      menus.forEach((menu) => {
+        if (menu.parentId === parentId && !excludeIds.has(menu.id)) {
+          excludeIds.add(menu.id)
+          collectDescendants(menu.id)
+        }
+      })
+    }
+
+    excludeIds.add(options.excludeId)
+    collectDescendants(options.excludeId)
+  }
+
+  return menus
+    .filter((menu) => menu.type === '1' && !excludeIds.has(menu.id))
+    .map((menu) => ({
+      id: menu.id,
+      name: menu.name,
+      parentId: menu.parentId,
+    }))
+}

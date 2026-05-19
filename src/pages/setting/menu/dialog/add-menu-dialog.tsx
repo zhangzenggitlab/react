@@ -1,27 +1,33 @@
 import React from 'react'
-import { Form, Input, Select, type FormInstance } from 'antd'
+import { Form, Input, Select, TreeSelect, type FormInstance } from 'antd'
 
-import { BaseModal } from '@/components'
-import { initialMenuFormValues, menuStatusOptions, menuTypeOptions, type MenuFormValuesType } from '../define'
+import {
+  BaseModal,
+  type BaseModalCreateOptions,
+  type BaseModalRenderProps,
+  type BaseModelOptionsType,
+} from '@/components/modal/base-modal'
+import { getParentMenuTreeData, menuStatusOptions, menuTypeOptions, type MenuFormValuesType } from '../define'
 
-type ModalProps = {
-  form?: Partial<MenuFormValuesType>
+type MenuListResult = Awaited<ReturnType<typeof $.api.getMenuList>>
+type MenuSaveResult = Awaited<ReturnType<typeof $.api.saveMenu>>
+
+type ModalProps = BaseModalCreateOptions & {
+  initialValues?: Partial<MenuFormValuesType>
 }
 
-export class AddMenuDialog extends BaseModal<ModalProps> {
+type RenderProps = BaseModalRenderProps<ModalProps> & MenuListResult
+
+class AddMenuDialog extends BaseModal<ModalProps, MenuSaveResult, MenuListResult> {
   private formRef = React.createRef<FormInstance<MenuFormValuesType>>()
-
-  static async open(props?: ModalProps): Promise<unknown> {
-    if (!AddMenuDialog.modal) {
-      AddMenuDialog.modal = new AddMenuDialog()
-    }
-
-    return AddMenuDialog.modal.create(props)
-  }
 
   options = {
     title: '菜单信息',
     onOk: this.submit.bind(this),
+  } as BaseModelOptionsType
+
+  constructor() {
+    super({} as ModalProps)
   }
 
   async submit() {
@@ -33,11 +39,13 @@ export class AddMenuDialog extends BaseModal<ModalProps> {
     return $.api.saveMenu(values)
   }
 
-  render() {
-    const initialValues: MenuFormValuesType = {
-      ...initialMenuFormValues,
-      ...this.props?.form,
-    }
+  async beforeRender(): Promise<MenuListResult> {
+    return $.api.getMenuList({ page: 1, pageSize: 9999 })
+  }
+
+  renderComponent(renderProps: RenderProps) {
+    const { initialValues, list } = renderProps
+    const treeData = getParentMenuTreeData(list, { excludeId: initialValues?.id })
 
     return (
       <Form ref={this.formRef} initialValues={initialValues} labelCol={{ span: 5 }} wrapperCol={{ span: 18 }}>
@@ -45,8 +53,15 @@ export class AddMenuDialog extends BaseModal<ModalProps> {
           <Input />
         </Form.Item>
 
-        <Form.Item name="parentId" hidden>
-          <Input />
+        <Form.Item label="父级菜单" name="parentId">
+          <TreeSelect
+            placeholder="请选择"
+            allowClear
+            treeData={treeData}
+            treeDataSimpleMode={{ id: 'id', pId: 'parentId', rootPId: null as unknown as number }}
+            fieldNames={{ label: 'name', value: 'id' }}
+            treeDefaultExpandAll
+          />
         </Form.Item>
 
         <Form.Item
@@ -82,3 +97,5 @@ export class AddMenuDialog extends BaseModal<ModalProps> {
     )
   }
 }
+
+export const addMenuDialog = new AddMenuDialog()

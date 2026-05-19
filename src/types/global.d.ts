@@ -26,7 +26,7 @@ declare global {
     /** 路由路径 */
     path: string
     /** 路由组件 */
-    component?: Promise<{ default: React.ComponentType }>
+    component?: Promise<{ default: React.ReactNode | React.ComponentType }>
     /** 路由图标 */
     icon?: React.ReactNode
     /** 子路由 */

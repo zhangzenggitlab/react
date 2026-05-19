@@ -9,17 +9,17 @@ type OpenModalType<T extends BaseModalCreateOptions & Record<string, unknown>> =
   options?: BaseModelOptionsType
   /** 渲染组件props */
   renderProps?: BaseModalRenderProps<T>
-  /** 渲染组件 */
-  render: (props: BaseModalRenderProps<T>) => React.ReactNode
   /** ok按钮回调 */
   resolve?: (...args: unknown[]) => unknown
+  /** 渲染子组件 */
+  children?: React.ReactNode
 }
 
 export function OpenModal<T extends BaseModalCreateOptions & Record<string, unknown>>(props: OpenModalType<T>) {
-  const { title, options, resolve = () => {}, renderProps = null } = props
+  const { title, options, resolve = () => {}, children = null } = props
   return (
     <Modal title={title} {...options} resolve={resolve}>
-      {props?.render?.(renderProps)}
+      {children}
     </Modal>
   )
 }

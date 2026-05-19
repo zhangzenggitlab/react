@@ -1,4 +1,3 @@
-import React from 'react'
 import { Form, Input, Popconfirm, Select, Tag, TreeSelect, message } from 'antd'
 
 import { Button, Panel, Table, FilterForm } from '@/components'
@@ -12,7 +11,7 @@ import {
   type UserRowType,
 } from './define'
 
-export default function User(): React.JSX.Element {
+export default function User() {
   const [form] = Form.useForm<FilterValuesType>()
 
   const { getData, data, loading } = $.hooks.useRequest($.api.getUserList, {}, true)
@@ -151,5 +150,3 @@ export default function User(): React.JSX.Element {
     </Panel>
   )
 }
-
-console.log('user')

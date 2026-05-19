@@ -11,21 +11,13 @@ const routes: RouterConfig[] = [
         name: 'setting-user',
         path: '/setting/user',
         component: import('@/pages/setting/user'),
+        drawer: [{ name: 'setting-user-details' }],
         children: [
           {
-            title: '新增用户',
-            name: 'setting-user-add',
-            path: '/setting/user/add',
-            component: import('@/pages/setting/user/add'),
-            meta: {
-              hideMenu: true,
-            },
-          },
-          {
-            title: '编辑用户',
-            name: 'setting-user-edit',
-            path: '/setting/user/edit/:id',
-            component: import('@/pages/setting/user/add'),
+            path: '/setting/user/details/:id',
+            name: 'setting-user-details',
+            title: '用户详情',
+            component: import('@/pages/setting/user/details'),
             meta: {
               hideMenu: true,
             },

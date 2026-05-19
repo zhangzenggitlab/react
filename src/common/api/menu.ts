@@ -104,11 +104,15 @@ export async function getMenuList(args: GetMenuListParams = {}): Promise<Request
   const start = (page - 1) * pageSize
   const list = filtered.slice(start, start + pageSize)
 
-  return Promise.resolve({
-    total: filtered.length,
-    page,
-    pageSize,
-    list,
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({
+        total: filtered.length,
+        page,
+        pageSize,
+        list,
+      })
+    }, 500)
   })
 }
 

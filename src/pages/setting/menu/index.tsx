@@ -1,17 +1,11 @@
 import { Form, Input, Popconfirm, Tag, message } from 'antd'
 
 import { Button, FilterForm, Panel, Table } from '@/components'
-import { AddMenuDialog } from './dialog'
+import { addMenuDialog } from './dialog'
 import { type FilterValuesType, type MenuRowType } from './define'
 
-type MenuTableActions = {
-  addChild: (record: MenuRowType) => void
-  edit: (record: MenuRowType) => void
-  deleteMenu: (record: MenuRowType) => Promise<void>
-}
-
-function getMenuTableColumns(actions: MenuTableActions): AntTableColumnsProps<MenuRowType>[] {
-  return [
+const Menu: BaseFc<unknown, { title: string }> = () => {
+  const getMenuTableColumns: AntTableColumnsProps<MenuRowType>[] = [
     { dataIndex: 'name', title: '名称' },
     { dataIndex: 'permission', title: '权限码' },
     {
@@ -37,13 +31,15 @@ function getMenuTableColumns(actions: MenuTableActions): AntTableColumnsProps<Me
       render: (_value: unknown, record: MenuRowType) => {
         return (
           <div className="flex items-center gap-2">
-            <Button type="link" size="small" onClick={() => actions.addChild(record)}>
+            <Button type="link" size="small" onClick={() => addChild(record)}>
               新增子菜单
             </Button>
-            <Button type="link" size="small" onClick={() => actions.edit(record)}>
-              编辑
+
+            <Button type="link" size="small" onClick={() => edit(record)}>
+              修改
             </Button>
-            <Popconfirm title="确认删除吗？" onConfirm={() => actions.deleteMenu(record)}>
+
+            <Popconfirm title="确认删除吗？" onConfirm={() => deleteMenu(record)}>
               <Button type="text" size="small" danger>
                 删除
               </Button>
@@ -53,9 +49,7 @@ function getMenuTableColumns(actions: MenuTableActions): AntTableColumnsProps<Me
       },
     },
   ]
-}
 
-const Menu: BaseFc<unknown, { title: string }> = () => {
   const [form] = Form.useForm<FilterValuesType>()
 
   const { getData, data, loading } = $.hooks.useRequest($.api.getMenuList, {}, true)
@@ -73,32 +67,34 @@ const Menu: BaseFc<unknown, { title: string }> = () => {
   }
 
   function add() {
-    AddMenuDialog.open().then(() => {
+    addMenuDialog.open().then(() => {
       message.success('新增成功')
       onSearch()
     })
   }
 
   function addChild(record: MenuRowType) {
-    AddMenuDialog.open({
-      form: {
-        parentId: record.id,
-      },
-    }).then(() => {
-      message.success('新增成功')
-      onSearch()
-    })
+    addMenuDialog
+      .open({
+        initialValues: {
+          parentId: record.id,
+        },
+      })
+      .then(() => {
+        message.success('新增成功')
+        onSearch()
+      })
   }
 
-  function edit(record: MenuRowType) {
-    AddMenuDialog.open({
-      form: {
-        ...record,
-      },
-    }).then(() => {
-      message.success('编辑成功')
-      onSearch()
-    })
+  function edit(initialValues: MenuRowType) {
+    addMenuDialog
+      .open({
+        initialValues,
+      })
+      .then(() => {
+        message.success('编辑成功')
+        onSearch()
+      })
   }
 
   async function deleteMenu(record: MenuRowType) {
@@ -130,23 +126,13 @@ const Menu: BaseFc<unknown, { title: string }> = () => {
           className="mt-2"
           dataSource={data?.list ?? []}
           loading={loading}
-          columns={getMenuTableColumns({ addChild, edit, deleteMenu })}
+          columns={getMenuTableColumns}
           pagination={pagination}
           scroll={{ x: 1200 }}
         />
       </Panel.Item>
     </Panel>
   )
-}
-
-Menu.beforeEnter = async () => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({
-        title: '菜单管理',
-      })
-    }, 1200)
-  })
 }
 
 export default Menu
