@@ -32,6 +32,7 @@ export default function UserInfo({ className, collapsed = false }: UserInfoProps
 
   const onMenuClick: MenuProps['onClick'] = ({ key }) => {
     if (key === 'logout') {
+      localStorage.removeItem('token')
       navigate('/login')
     }
   }

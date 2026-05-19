@@ -17,7 +17,11 @@ export default defineConfig(({ mode }) => {
       port: 3000,
       open: true,
     },
-    define: { title: JSON.stringify(env.VITE_TITLE), description: JSON.stringify(env.VITE_DESCRIPTION) },
+    define: {
+      TITLE: JSON.stringify(env.VITE_TITLE),
+      DESCRIPTION: JSON.stringify(env.VITE_DESCRIPTION),
+      API_URL: JSON.stringify(env.VITE_API_URL ?? 'http://node-api.zzyun.xin'),
+    },
     resolve: {
       alias: {
         '@': srcPath,

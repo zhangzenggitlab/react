@@ -1,14 +1,32 @@
 import { clsx } from 'clsx'
 import { css } from '@emotion/css'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
-import { Checkbox, Form, Input, Tabs, theme, Flex } from 'antd'
+import { Checkbox, Form, Input, Tabs, theme, Flex, message } from 'antd'
+import { useNavigate } from 'react-router-dom'
 
 import { Button } from '@/components'
 import Logo from '@/assets/logo.svg'
 
-const Login = () => {
-  const { colorTextDescription, colorPrimary } = theme.getDesignToken()
+type LoginFormValues = PostApiAiUserLogin.RequestBody & {
+  checked?: boolean
+}
 
+const Login = () => {
+  const navigate = useNavigate()
+  const { colorPrimary } = theme.getDesignToken()
+  const [form] = Form.useForm<LoginFormValues>()
+
+  async function handleLogin(values: LoginFormValues) {
+    const { account, password } = values
+    const data = await $.api.PostApiAiUserLogin({ account, password })
+
+    if (data?.token) {
+      localStorage.setItem('token', data.token)
+    }
+
+    message.success('登录成功')
+    navigate('/dashboard')
+  }
   return (
     <div
       className={clsx(login, 'w-full relative width height')}
@@ -24,10 +42,7 @@ const Login = () => {
         <div className={'login-header mb-12'}>
           <div className={'w-full flex items-center justify-center gap-2'}>
             <img src={Logo} alt="logo" className={'w-10 h-10'} />
-            <span className={'text-3xl font-bold'}>{title}</span>
-          </div>
-          <div className={'mt-4 text-sm'} style={{ color: colorTextDescription }}>
-            {description}
+            <span className={'text-3xl font-bold italic'}>{TITLE}</span>
           </div>
         </div>
 
@@ -43,7 +58,7 @@ const Login = () => {
             ]}
           />
 
-          <Form layout={'vertical'} initialValues={{ checked: true }}>
+          <Form layout={'vertical'} initialValues={{ checked: true }} form={form} onFinish={handleLogin}>
             <Form.Item
               name="account"
               rules={[{ required: true, message: '请输入用户名' }]}
@@ -64,7 +79,7 @@ const Login = () => {
             </Form.Item>
 
             <Form.Item className={'w-full'}>
-              <Button type={'primary'} className={'w-full'} size={'large'}>
+              <Button type={'primary'} htmlType="submit" className={'w-full'} size={'large'}>
                 登录
               </Button>
             </Form.Item>

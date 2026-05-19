@@ -6,8 +6,9 @@ import type { TableColumnType } from 'antd'
 declare global {
   const $: typeof common
 
-  const title: string
-  const description: string
+  const API_URL: string
+  const TITLE: string
+  const DESCRIPTION: string
 
   type OptionsValueType = {
     label: string
