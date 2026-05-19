@@ -108,8 +108,8 @@ function ContentList({ data }: { data: ListItem[] }) {
                     <Tag key={tag}>{tag}</Tag>
                   ))}
                 </div>
-                <p className="m-0 text-[rgba(0,0,0,0.65)]">{articleDescription}</p>
-                <div className="flex items-center gap-2 text-sm text-[rgba(0,0,0,0.45)]">
+                <p className="m-0 text-[rgba(0,0,0,0.85)]">{articleDescription}</p>
+                <div className="flex items-center gap-2 text-sm text-[rgba(0,0,0,0.65)]">
                   <Avatar size="small">{item.owner[0]}</Avatar>
                   <span>{item.owner}</span>
                   <span>发布在</span>
