@@ -49,10 +49,10 @@ const Login = () => {
               rules={[{ required: true, message: '请输入用户名' }]}
               style={{ marginBottom: 24 }}
             >
-              <Input placeholder="用户名: admin or user" prefix={<UserOutlined />} size={'large'} allowClear />
+              <Input placeholder="用户名: react" prefix={<UserOutlined />} size={'large'} allowClear />
             </Form.Item>
             <Form.Item name="password" rules={[{ required: true, message: '请输入密码' }]} style={{ marginBottom: 24 }}>
-              <Input.Password placeholder="密码: ant.design" prefix={<LockOutlined />} size={'large'} />
+              <Input.Password placeholder="密码: 123456" prefix={<LockOutlined />} size={'large'} />
             </Form.Item>
             <Form.Item style={{ marginBottom: 24 }}>
               <Flex justify="space-between" align="center">
