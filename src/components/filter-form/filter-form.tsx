@@ -41,13 +41,22 @@ export const FilterForm = (props: FormProps) => {
     resize()
   }, [])
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLFormElement>) => {
+    prop.onKeyDown?.(e)
+    if (e.defaultPrevented || e.key !== 'Enter') return
+    const target = e.target as HTMLElement
+    if (target.tagName === 'TEXTAREA' || target.tagName === 'BUTTON') return
+    e.preventDefault()
+    onSearch()
+  }
+
   return (
     <div
       className={clsx(filterForm, 'flex justify-between overflow-hidden p-x-24 p-y-4 w-full relative ')}
       style={{ height: collapsed ? rowHeight + 'px' : 'auto' }}
       ref={filterFormRef}
     >
-      <Form {...prop} className="filter-form flex gap-4 flex-wrap">
+      <Form {...prop} className="filter-form flex gap-4 flex-wrap" onKeyDown={handleKeyDown}>
         {children}
       </Form>
       <div className={clsx(collapsed ? filterForm : 'absolute filter-form-control', 'flex gap-2')}>

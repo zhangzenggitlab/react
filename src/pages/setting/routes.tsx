@@ -30,6 +30,18 @@ const routes: RouterConfig[] = [
         path: '/setting/menu',
         component: import('@/pages/setting/menu'),
       },
+      {
+        title: '角色管理',
+        name: 'setting-role',
+        path: '/setting/role',
+        component: import('@/pages/setting/role'),
+      },
+      {
+        title: '部门管理',
+        name: 'setting-department',
+        path: '/setting/department',
+        component: import('@/pages/setting/departmemt'),
+      },
     ],
     icon: <SettingOutlined />,
   },

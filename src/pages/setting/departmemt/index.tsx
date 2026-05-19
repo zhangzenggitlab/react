@@ -1,0 +1,131 @@
+import { Dropdown, Form, Input, Popconfirm, message } from 'antd'
+import { EllipsisOutlined } from '@ant-design/icons'
+
+import { Button, FilterForm, Panel, Table } from '@/components'
+import { addDepartmentDialog } from './dialog'
+import { type DepartmentRowType, type FilterValuesType } from './define'
+
+const Department: BaseFc<unknown, { title: string }> = () => {
+  const [form] = Form.useForm<FilterValuesType>()
+
+  const { getData, data, loading } = $.hooks.useRequest($.api.getDepartmentList, {}, true)
+  const { pagination, onReset, setTotal, page, pageSize } = $.hooks.usePagination(onSearch)
+
+  async function onSearch() {
+    const values = form.getFieldsValue()
+    getData({
+      ...values,
+      page,
+      pageSize,
+    }).then((res) => {
+      setTotal(res.total)
+    })
+  }
+
+  function add() {
+    addDepartmentDialog.open().then(() => {
+      message.success('新增成功')
+      onSearch()
+    })
+  }
+
+  function edit(record: DepartmentRowType) {
+    addDepartmentDialog
+      .open({
+        initialValues: record,
+      })
+      .then(() => {
+        message.success('编辑成功')
+        onSearch()
+      })
+  }
+
+  function addChild(record: DepartmentRowType) {
+    addDepartmentDialog
+      .open({
+        initialValues: { parentId: record.id },
+      })
+      .then(() => {
+        message.success('新增成功')
+        onSearch()
+      })
+  }
+
+  async function deleteDepartment(record: DepartmentRowType) {
+    await $.api.deleteDepartment({ id: record.id })
+    message.success('删除成功')
+    await onSearch()
+  }
+
+  const getDepartmentTableColumns: AntTableColumnsProps<DepartmentRowType>[] = [
+    { dataIndex: 'name', title: '名称' },
+    { dataIndex: 'sort', title: '排序' },
+    { dataIndex: 'remark', title: '备注' },
+    { dataIndex: 'createTime', title: '创建时间' },
+    {
+      width: 160,
+      dataIndex: 'id',
+      title: '操作',
+      fixed: 'right',
+      render: (_value: unknown, record: DepartmentRowType) => {
+        return (
+          <div className="flex items-center gap-2">
+            <Button type="link" size="small" onClick={() => edit(record)}>
+              编辑
+            </Button>
+
+            <Popconfirm title="提示" description="确定删除?" onConfirm={() => deleteDepartment(record)}>
+              <Button type="text" size="small" danger>
+                删除
+              </Button>
+            </Popconfirm>
+
+            <Dropdown
+              menu={{
+                items: [
+                  {
+                    label: '新增子项',
+                    key: 'add-child',
+                    onClick: () => addChild(record),
+                  },
+                ],
+              }}
+            >
+              <Button type="link" size="small" icon={<EllipsisOutlined />} onClick={(e) => e.preventDefault()} />
+            </Dropdown>
+          </div>
+        )
+      },
+    },
+  ]
+
+  return (
+    <Panel className="flex flex-col gap-4">
+      <Panel.Item>
+        <FilterForm form={form} onSearch={onSearch} onReset={onReset}>
+          <Form.Item label="名称" name="name">
+            <Input placeholder="请输入" allowClear style={{ width: 220 }} />
+          </Form.Item>
+        </FilterForm>
+      </Panel.Item>
+
+      <Panel.Item
+        title={
+          <Button type="primary" onClick={add}>
+            + 新 增
+          </Button>
+        }
+      >
+        <Table<DepartmentRowType>
+          className="mt-2"
+          dataSource={data?.list ?? []}
+          loading={loading}
+          columns={getDepartmentTableColumns}
+          pagination={pagination}
+        />
+      </Panel.Item>
+    </Panel>
+  )
+}
+
+export default Department

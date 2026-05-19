@@ -11,5 +11,5 @@ export interface TableColumnProps<T extends object = Record<string, unknown>> ex
 export const Table = <T extends object = Record<string, unknown>>(props: TableProps<T>) => {
   const { size = 'small', rowKey = 'id', ...prop } = props
 
-  return <AntTable<T> size={size} rowKey={rowKey} {...prop} />
+  return <AntTable<T> scroll={{ x: 'max-content' }} size={size} rowKey={rowKey} {...prop} />
 }
