@@ -35,8 +35,6 @@ declare global {
     meta?: RouterConfigMeta
     /** 支持抽屉形式打开的组件 */
     drawer?: DrawerProps[]
-    /** 排序 */
-    sort?: number
   }
 
   type RouterConfigMeta = {
@@ -48,6 +46,8 @@ declare global {
     hideMenu?: boolean
     /** 是否显示加载中（默认显示） */
     loading?: 'skeleton' | 'spin'
+    /** 排序 */
+    sort?: number
   }
 
   interface BaseFc<B, P> extends React.FC<P & B & BasePage> {

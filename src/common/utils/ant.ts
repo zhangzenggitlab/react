@@ -74,11 +74,15 @@ export function filterTreeNode(inputValue: string, treeNode: TreeNodeProps) {
   return (treeNode.title as string).indexOf(inputValue) > -1
 }
 
+function compareRouteBySort(a: RouterConfig, b: RouterConfig) {
+  return (a.meta?.sort ?? Infinity) - (b.meta?.sort ?? Infinity)
+}
+
 /** 将路由转换为antd菜单 */
 export function routeConvertAntdMenu(routes: RouterConfig[]): MenuProps['items'] {
   if (!routes.length) return []
 
-  return routes.reduce<NonNullable<MenuProps['items']>>((menuItems, route) => {
+  return [...routes].sort(compareRouteBySort).reduce<NonNullable<MenuProps['items']>>((menuItems, route) => {
     // hideMenu=true 的路由不出现在左侧菜单
     if (route.meta?.hideMenu) return menuItems
 

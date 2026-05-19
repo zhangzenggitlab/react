@@ -1,9 +1,9 @@
-import { Cascader, CascaderProps } from 'antd'
+import { Cascader, type CascaderProps } from 'antd'
 
 import { city } from './city'
 
-export type AreaCityProps = CascaderProps<any>
+export type AreaCityProps = CascaderProps<unknown>
 
 export function AreaCity(props: AreaCityProps) {
-  return <Cascader showSearch {...props} options={city} />
+  return <Cascader showSearch multiple={false} {...props} options={city} />
 }

@@ -5,6 +5,9 @@ const routes: RouterConfig[] = [
     title: '设置',
     name: 'setting',
     path: '/setting',
+    meta: {
+      sort: 999,
+    },
     children: [
       {
         title: '用户管理',
