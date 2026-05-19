@@ -9,6 +9,7 @@ export type MenuItem = {
   status: MenuStatusType
   parentId: number | null
   createTime: string
+  children?: MenuItem[]
 }
 
 export type GetMenuListParams = {
@@ -35,6 +36,17 @@ let mockMenus: MenuItem[] = [
     status: '1',
     parentId: null,
     createTime: '2026-05-01 09:00:00',
+    children: [
+      {
+        id: 2,
+        name: '用户管理',
+        permission: 'system:user:list',
+        type: '1',
+        status: '1',
+        parentId: 1,
+        createTime: '2026-05-01 09:05:00',
+      },
+    ],
   },
   {
     id: 2,

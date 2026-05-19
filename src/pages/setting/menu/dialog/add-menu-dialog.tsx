@@ -21,10 +21,10 @@ type RenderProps = BaseModalRenderProps<ModalProps> & MenuListResult
 class AddMenuDialog extends BaseModal<ModalProps, MenuSaveResult, MenuListResult> {
   private formRef = React.createRef<FormInstance<MenuFormValuesType>>()
 
-  options = {
+  options: BaseModelOptionsType = {
     title: '菜单信息',
     onOk: this.submit.bind(this),
-  } as BaseModelOptionsType
+  }
 
   constructor() {
     super({} as ModalProps)
@@ -57,7 +57,7 @@ class AddMenuDialog extends BaseModal<ModalProps, MenuSaveResult, MenuListResult
           <TreeSelect
             placeholder="请选择"
             allowClear
-            treeData={treeData}
+            treeData={[{ id: 0, name: '根菜单', parentId: null }, ...treeData]}
             treeDataSimpleMode={{ id: 'id', pId: 'parentId', rootPId: null as unknown as number }}
             fieldNames={{ label: 'name', value: 'id' }}
             treeDefaultExpandAll

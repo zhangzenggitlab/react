@@ -67,17 +67,23 @@ const Menu: BaseFc<unknown, { title: string }> = () => {
   }
 
   function add() {
-    addMenuDialog.open().then(() => {
-      message.success('新增成功')
-      onSearch()
-    })
+    addMenuDialog
+      .open({
+        initialValues: {
+          parentId: 0,
+        },
+      })
+      .then(() => {
+        message.success('新增成功')
+        onSearch()
+      })
   }
 
   function addChild(record: MenuRowType) {
     addMenuDialog
       .open({
         initialValues: {
-          parentId: record.id,
+          parentId: record.id || 0,
         },
       })
       .then(() => {
