@@ -37,7 +37,6 @@ function flattenRoutes(routes: RouterConfig[]): RouteObject[] {
             ...route,
             ...(drawerRoutes.length ? { children: drawerRoutes } : {}),
             lazy: async () => {
-              console.log(' title={route.title', route)
               const routerConfig = { ...route, drawer, children } as RouterConfig
 
               const element = <LoadingPage Child={component} title={route.title} />

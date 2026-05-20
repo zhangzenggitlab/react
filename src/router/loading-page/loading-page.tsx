@@ -1,7 +1,7 @@
 import React from 'react'
 import { Spin } from 'antd'
 import { LoadingOutlined } from '@ant-design/icons'
-import { useParams } from 'react-router'
+import { useLocation, useParams } from 'react-router'
 
 const spin = (
   <div className="w-full h-full flex items-center justify-center">
@@ -14,6 +14,7 @@ export const LoadingPage = (props: {
 }): React.ReactElement => {
   const { Child, title } = props
 
+  const { pathname } = useLocation()
   const params = useParams()
   const paramsKey = JSON.stringify(params)
 
@@ -39,7 +40,7 @@ export const LoadingPage = (props: {
     return () => {
       ignore = true
     }
-  }, [])
+  }, [pathname, Child, paramsKey, title])
 
   return element
 }

@@ -48,6 +48,12 @@ const routes: RouterConfig[] = [
         path: '/setting/department',
         component: () => import('@/pages/setting/departmemt'),
       },
+      {
+        title: '字典管理',
+        name: 'setting-dict',
+        path: '/setting/dict',
+        component: () => import('@/pages/setting/dict'),
+      },
     ],
     icon: <SettingOutlined />,
   },
