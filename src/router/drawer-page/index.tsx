@@ -21,7 +21,7 @@ export function DrawerPage<T>(props: BasePage & T) {
     <>
       {props.children}
       <Drawer
-        width={'80%'}
+        size={'80%'}
         open={open}
         extra={<Button type={'link'}> 打开新窗口 </Button>}
         className={clsx(baseLayout, 'base-layout')}

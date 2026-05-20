@@ -10,6 +10,7 @@ import {
   type UserStatusType,
   type UserRowType,
 } from './define'
+import { BasePreviewLink } from '@/router/base-preview-link'
 
 export default function User() {
   const [form] = Form.useForm<FilterValuesType>()
@@ -86,6 +87,12 @@ export default function User() {
           const row = record as UserRowType
           return (
             <div className="flex items-center gap-2">
+              <BasePreviewLink to={`/setting/user/details/${row.id}`} query={{ id: row.id }}>
+                <Button type="link" size="small">
+                  查看
+                </Button>
+              </BasePreviewLink>
+
               <Button type="link" size="small" onClick={() => setRole(row)}>
                 分配角色
               </Button>
