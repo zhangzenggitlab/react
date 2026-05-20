@@ -1,5 +1,7 @@
 import React from 'react'
+
 import { tool } from '../utils'
+
 type ConfigType = {
   /** 自动删除假值 */
   deleteNull?: boolean

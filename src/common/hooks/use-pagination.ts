@@ -9,11 +9,11 @@ export interface PageProps extends PaginationProps {
 }
 
 interface TablePaginationConfig extends AntTablePaginationConfig {
+  total: number
+  pageSize: number
   onShowSizeChange: PaginationProps['onShowSizeChange']
   showTotal: PaginationProps['showTotal']
   onChange: PaginationProps['onShowSizeChange']
-  total: number
-  pageSize: number
 }
 
 /**
@@ -21,42 +21,40 @@ interface TablePaginationConfig extends AntTablePaginationConfig {
  * @param requestFn 异步请求,加载数据
  // * @param config 配置
  */
-export const usePagination = (requestFn: RequestType) => {
-  const [page, setPage] = React.useState(1)
-  const [pageSize, setPageSize] = React.useState(20)
-  const [total, setTotal] = React.useState(0)
+export const usePagination = (requestFn: RequestType, config?: PageProps) => {
+  const { immediate = true } = config ?? {}
 
+  const showTotal: PaginationProps['showTotal'] = (total) => `共 ${total} 条`
   const onShowSizeChange: PaginationProps['onShowSizeChange'] = (current, size) => {
     setPage(current)
     setPageSize(size)
   }
 
-  const showTotal: PaginationProps['showTotal'] = (total) => `共 ${total} 条`
+  const [page, setPage] = React.useState(1)
+  const [pageSize, setPageSize] = React.useState(config?.pageSize ?? 20)
+  const [total, setTotal] = React.useState(0)
 
   const pagination: TablePaginationConfig = {
     showSizeChanger: true,
     showQuickJumper: true,
     size: 'small',
-    onShowSizeChange: onShowSizeChange,
-    showTotal: showTotal,
-    onChange: onShowSizeChange,
     total,
     pageSize,
+    current: page,
+    onShowSizeChange: onShowSizeChange,
+    showTotal,
+    onChange: onShowSizeChange,
   }
-
-  // React.useEffect(() => {
-  //   if (!config?.immediate) {
-  //     requestFn()
-  //   }
-  // }, [])
-
-  React.useEffect(() => {
-    requestFn()
-  }, [page, pageSize])
 
   /** 重置按钮第一页 */
   function onReset() {
     setPage(1)
+  }
+
+  /** 重置查询 */
+  function onResetSearch() {
+    setPage(1)
+    requestFn?.()
   }
 
   /** 刷新 */
@@ -64,13 +62,20 @@ export const usePagination = (requestFn: RequestType) => {
     requestFn?.()
   }
 
+  React.useEffect(() => {
+    if (immediate) {
+      requestFn?.()
+    }
+  }, [immediate])
+
   return {
     page,
     pageSize,
+    total,
     pagination,
     onReset,
     onRefresh,
     setTotal,
-    total,
+    onResetSearch,
   }
 }

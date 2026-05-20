@@ -9,10 +9,11 @@ const Role: BaseFc<unknown, { title: string }> = () => {
   const [form] = Form.useForm<FilterValuesType>()
 
   const { getData, data, loading } = $.hooks.useRequest($.api.getRoleList, {}, true)
-  const { pagination, onReset, setTotal, page, pageSize } = $.hooks.usePagination(onSearch)
+  const { pagination, onReset, setTotal, page, pageSize, onResetSearch } = $.hooks.usePagination(onSearch)
 
   async function onSearch() {
     const values = form.getFieldsValue()
+
     getData({
       ...values,
       page,
@@ -117,7 +118,7 @@ const Role: BaseFc<unknown, { title: string }> = () => {
   return (
     <Panel className="flex flex-col gap-4">
       <Panel.Item>
-        <FilterForm form={form} onSearch={onSearch} onReset={onReset}>
+        <FilterForm form={form} onSearch={onResetSearch} onReset={onReset}>
           <Form.Item label="名称" name="name">
             <Input placeholder="请输入" allowClear style={{ width: 220 }} />
           </Form.Item>

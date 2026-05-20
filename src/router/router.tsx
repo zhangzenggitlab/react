@@ -1,9 +1,11 @@
 import { type ComponentType } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router'
 
-import { LoadingPage } from './loading-page/loading-page'
 import BaseLogin from '@/base/login'
 import BaseHome from '@/base/home'
+import { LoadingPage } from './loading-page/loading-page'
+import { NotFound } from '@/base/not-found'
+import { ErrorPage } from '@/base/error-page'
 
 type PageModule = {
   default: ComponentType
@@ -29,7 +31,8 @@ export const router = createBrowserRouter([
   {
     path: '/',
     Component: BaseHome,
-    children: lazyLoad(),
+    ErrorBoundary: ErrorPage,
+    children: [{ path: '/*', Component: NotFound }, ...lazyLoad()],
   },
 ])
 

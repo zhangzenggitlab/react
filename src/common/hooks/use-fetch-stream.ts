@@ -3,10 +3,9 @@ import { fetchEventSource } from '@microsoft/fetch-event-source'
 export type useFetchStreamProps = {
   url: string
   method?: string
-  data: Record<string, any>
+  data: Record<string, unknown>
   headers?: Record<string, string>
-
-  onMessage?: (data: OnMessageType) => void
+  onMessage?: (data: unknown) => void
 }
 
 export function useFetchStream(props: useFetchStreamProps) {
@@ -17,7 +16,7 @@ export function useFetchStream(props: useFetchStreamProps) {
   fetchEventSource(url, {
     signal: controller.signal,
     headers: {
-      token: localStorage.getItem('token') || '',
+      token: localStorage.getItem('token') ?? '',
       Accept: 'text/event-stream',
       'Content-Type': 'application/json',
       ...headers,
