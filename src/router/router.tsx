@@ -1,25 +1,13 @@
-import { type ComponentType } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router'
 
-import { LoadingPage } from './loading-page/loading-page'
 import BaseLogin from '@/base/login'
 import BaseHome from '@/base/home'
-
-type PageModule = {
-  default: ComponentType
-}
-
-type AppRouteConfig = Omit<RouteObject, 'children' | 'lazy' | 'Component' | 'element' | 'index'> & {
-  component?: Promise<PageModule>
-  children?: AppRouteConfig[]
-  index?: false
-}
-
-type RouteModule = {
-  default: AppRouteConfig[]
-}
-
-const modules = import.meta.glob<RouteModule>('@/pages/**/routes.tsx', { eager: true })
+import { getRouteConfigs } from '@/common/utils/route-config'
+import { LoadingPage } from './loading-page/loading-page'
+import { NotFound } from '@/base/not-found'
+import { ErrorPage } from '@/base/error-page'
+import { Permission } from '@/base/permission'
+import { DrawerPage } from './drawer-page'
 
 export const router = createBrowserRouter([
   {
@@ -29,23 +17,41 @@ export const router = createBrowserRouter([
   {
     path: '/',
     Component: BaseHome,
-    children: lazyLoad(),
+    ErrorBoundary: ErrorPage,
+    children: [{ path: '/*', Component: NotFound }, { path: '/permission', Component: Permission }, ...lazyLoad()],
   },
 ])
 
+/** 注册模块内的路由 */
 function lazyLoad(): RouteObject[] {
-  return Object.values(modules).flatMap(({ default: routes }) => flattenRoutes(routes))
+  return flattenRoutes(getRouteConfigs())
 }
 
-function flattenRoutes(routes: AppRouteConfig[]): RouteObject[] {
-  return routes.flatMap(({ component, children, ...route }) => {
+function flattenRoutes(routes: RouterConfig[]): RouteObject[] {
+  return routes.flatMap(({ component, children, drawer, ...route }) => {
+    const drawerRoutes = drawer?.length && children?.length ? registerDrawer(drawer, children) : []
+
     const currentRoute = component
       ? [
           {
             ...route,
-            lazy: async () => ({
-              element: <LoadingPage Child={component} />,
-            }),
+            ...(drawerRoutes.length ? { children: drawerRoutes } : {}),
+            lazy: async () => {
+              console.log(' title={route.title', route)
+              const routerConfig = { ...route, drawer, children } as RouterConfig
+
+              const element = <LoadingPage Child={component} title={route.title} />
+
+              if (drawer?.length) {
+                return {
+                  element: <DrawerPage children={element} router={routerConfig} />,
+                }
+              }
+
+              return {
+                element,
+              }
+            },
           } satisfies RouteObject,
         ]
       : []
@@ -55,21 +61,19 @@ function flattenRoutes(routes: AppRouteConfig[]): RouteObject[] {
   })
 }
 
-/**
- * 注册抽屉路由
- */
-// function registerDrawer(parent: RouterConfig, drawer: DrawerProps[], children: RouterConfig[]) {
-//   drawer.forEach((item) => {
-//     const findChild = children.find((i) => item.name == i.name)
+/** 注册抽屉预览子路由（挂载在父路由下，供 DrawerPage 的 Outlet 渲染） */
+function registerDrawer(drawer: DrawerProps[], children: RouterConfig[]): RouteObject[] {
+  return drawer.flatMap((item) => {
+    const child = children.find((c) => c.name === item.name)
+    if (!child?.component) return []
 
-//     if (!parent.children) {
-//       parent.children = []
-//     }
-
-//     parent?.children?.push({
-//       ...findChild,
-//       Component: <AsyncImportComponent {...(findChild as unknown as AsyncImportComponentProps)} />,
-//       path: parent.path + '/preview' + findChild?.path,
-//     })
-//   })
-// }
+    return [
+      {
+        path: `preview${child.path}`,
+        lazy: async () => ({
+          element: <LoadingPage Child={child.component} title={child.title} />,
+        }),
+      } satisfies RouteObject,
+    ]
+  })
+}

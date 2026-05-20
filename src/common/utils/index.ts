@@ -1,4 +1,5 @@
 export * as router from './router'
+export * as routeConfig from './route-config'
 export * as tool from './tool'
 export * as date from './date'
 export * as ant from './ant'

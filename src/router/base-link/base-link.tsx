@@ -1,9 +1,7 @@
-import { Link, LinkProps as ReactLinkProps } from 'react-router-dom'
+import { Link, type LinkProps } from 'react-router-dom'
 
-export type  LinkProps = ReactLinkProps
+export type BaseLinkProps = LinkProps
 
-export const BaseLink = (props: LinkProps) => {
-
+export const BaseLink = (props: BaseLinkProps) => {
   return <Link {...props}></Link>
 }
-

@@ -46,7 +46,10 @@ export default function BaseMenu({ collapsed = false, className }: BaseMenuProps
   const navigate = useNavigate()
   const menuItems = menuInitialState.routeConvertAntdMenu
   const menuPathKeys = useMemo(() => collectMenuPathKeys(menuItems), [menuItems])
-  const selectedKey = useMemo(() => getSelectedMenuKey(location.pathname, menuPathKeys), [location.pathname, menuPathKeys])
+  const selectedKey = useMemo(
+    () => getSelectedMenuKey(location.pathname, menuPathKeys),
+    [location.pathname, menuPathKeys]
+  )
 
   function handleMenuClick({ key }: { key: string }) {
     if (key.startsWith('/')) {

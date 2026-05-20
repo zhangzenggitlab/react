@@ -38,7 +38,7 @@ function BaseModalContent<T extends BaseModalCreateOptions & Record<string, unkn
 
   useEffect(() => {
     modal
-      .beforeRender(options)
+      ?.beforeRender(options)
       .then((res) => {
         const merged = { ...initialRenderProps, ...res } as BaseModalRenderProps<T> & B
         modal.renderProps = merged

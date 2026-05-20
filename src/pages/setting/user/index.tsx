@@ -10,17 +10,18 @@ import {
   type UserStatusType,
   type UserRowType,
 } from './define'
+import { BasePreviewLink } from '@/router/base-preview-link'
 
 export default function User() {
   const [form] = Form.useForm<FilterValuesType>()
 
   const { getData, data, loading } = $.hooks.useRequest($.api.getUserList, {}, true)
-  const { pagination, onReset, setTotal } = $.hooks.usePagination(onSearch)
+  const { pagination, onReset, setTotal, page, pageSize, onResetSearch } = $.hooks.usePagination(onSearch)
 
   async function onSearch() {
     const values = form.getFieldsValue()
 
-    getData(values).then((res) => {
+    getData({ ...values, page, pageSize }).then((res) => {
       setTotal(res.total)
     })
   }
@@ -86,6 +87,12 @@ export default function User() {
           const row = record as UserRowType
           return (
             <div className="flex items-center gap-2">
+              <BasePreviewLink to={`/setting/user/details/${row.id}`}>
+                <Button type="link" size="small">
+                  查看
+                </Button>
+              </BasePreviewLink>
+
               <Button type="link" size="small" onClick={() => setRole(row)}>
                 分配角色
               </Button>
@@ -107,7 +114,7 @@ export default function User() {
   return (
     <Panel className="flex flex-col gap-4">
       <Panel.Item>
-        <FilterForm form={form} onSearch={onSearch} onReset={onReset}>
+        <FilterForm form={form} onSearch={onResetSearch} onReset={onReset}>
           {filterColumns.map((column) => {
             return (
               <Form.Item key={column.name} label={column.label} name={column.name}>
@@ -144,7 +151,6 @@ export default function User() {
           loading={loading}
           columns={getUserTableColumns()}
           pagination={pagination}
-          scroll={{ x: 1200 }}
         />
       </Panel.Item>
     </Panel>

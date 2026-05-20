@@ -6,8 +6,9 @@ import type { TableColumnType } from 'antd'
 declare global {
   const $: typeof common
 
-  const title: string
-  const description: string
+  const API_URL: string
+  const TITLE: string
+  const DESCRIPTION: string
 
   type OptionsValueType = {
     label: string
@@ -26,7 +27,7 @@ declare global {
     /** 路由路径 */
     path: string
     /** 路由组件 */
-    component?: Promise<{ default: React.ReactNode | React.ComponentType }>
+    component?: () => Promise<{ default: React.ComponentType }>
     /** 路由图标 */
     icon?: React.ReactNode
     /** 子路由 */
@@ -48,15 +49,22 @@ declare global {
     loading?: 'skeleton' | 'spin'
     /** 排序 */
     sort?: number
+    /** 权限码 */
+    permissions?: string[] | string
+    /** 是否是抽屉路由 */
+    // isDrawer?: boolean
   }
 
-  interface BaseFc<B, P> extends React.FC<P & B & BasePage> {
+  /**
+   * 页面基类，需要loading前置数据时，需要实现beforeEnter方法
+   */
+  interface BaseFc<B = unknown, P = unknown> extends React.FC<P & B & BasePage> {
     /**
      * 在页面进入之前触发,用来加载页面前置数据
      * B => beforeEnter参数类型,如详情页需要传递id,之后查询详情,在异步函数调用结束之前不会显示组件(可用来做骨架屏或者loading)
      * P => 组件返回值，如详情页的详解接口查询完成，返回详情数据,可以直接通过props访
      */
-    beforeEnter?: (...args: B[]) => Promise<P>
+    beforeEnter: (...args: B[]) => Promise<P>
   }
 
   /**
@@ -65,7 +73,7 @@ declare global {
   interface BasePage extends BaseComponent {
     title?: string | React.ReactNode | JSX.Element
     /** 路由对象 */
-    router: RouterConfig
+    router?: RouterConfig
   }
 
   /**

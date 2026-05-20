@@ -7,10 +7,10 @@ export * from './chart'
 export * from './modal'
 export * from './filter-form'
 export * from './area-city/area-city'
+export * from './drawer'
 
 // export * from './skeleton'
 //
-// export * from './drawer'
 //
 // export * from './tag'
 // export * from './upload/upload'
