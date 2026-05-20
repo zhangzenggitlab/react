@@ -65,6 +65,12 @@ const routes: RouterConfig[] = [
           },
         ],
       },
+      {
+        title: '通知公告',
+        name: 'setting-notice',
+        path: '/setting/notice',
+        component: () => import('@/pages/setting/notice'),
+      },
     ],
     icon: <SettingOutlined />,
   },
