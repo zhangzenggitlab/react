@@ -49,6 +49,7 @@ export const usePagination = (requestFn: RequestType, config?: PageProps) => {
   /** 重置按钮第一页 */
   function onReset() {
     setPage(1)
+    requestFn?.()
   }
 
   /** 重置查询 */
