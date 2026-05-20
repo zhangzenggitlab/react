@@ -3,6 +3,11 @@ import { Spin } from 'antd'
 import { LoadingOutlined } from '@ant-design/icons'
 import { useParams } from 'react-router'
 
+const spin = (
+  <div className="w-full h-full flex items-center justify-center">
+    <Spin spinning={true} indicator={<LoadingOutlined spin />} />
+  </div>
+)
 export const LoadingPage = (props: {
   Child: () => Promise<{ default: React.ComponentType }>
   title: string
@@ -12,9 +17,7 @@ export const LoadingPage = (props: {
   const params = useParams()
   const paramsKey = JSON.stringify(params)
 
-  const [element, setElement] = React.useState<React.ReactElement>(
-    <Spin spinning={true} indicator={<LoadingOutlined spin />} />
-  )
+  const [element, setElement] = React.useState<React.ReactElement>(spin)
 
   React.useEffect(() => {
     let ignore = false

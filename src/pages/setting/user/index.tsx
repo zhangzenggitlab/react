@@ -87,7 +87,7 @@ export default function User() {
           const row = record as UserRowType
           return (
             <div className="flex items-center gap-2">
-              <BasePreviewLink to={`/setting/user/details/${row.id}`} query={{ id: row.id }}>
+              <BasePreviewLink to={`/setting/user/details/${row.id}`}>
                 <Button type="link" size="small">
                   查看
                 </Button>
