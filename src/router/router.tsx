@@ -6,6 +6,7 @@ import BaseHome from '@/base/home'
 import { LoadingPage } from './loading-page/loading-page'
 import { NotFound } from '@/base/not-found'
 import { ErrorPage } from '@/base/error-page'
+import Permission from '@/base/permission'
 
 type PageModule = {
   default: ComponentType
@@ -32,7 +33,7 @@ export const router = createBrowserRouter([
     path: '/',
     Component: BaseHome,
     ErrorBoundary: ErrorPage,
-    children: [{ path: '/*', Component: NotFound }, ...lazyLoad()],
+    children: [{ path: '/*', Component: NotFound }, { path: '/permission', Component: Permission }, ...lazyLoad()],
   },
 ])
 

@@ -1,10 +1,12 @@
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
+import { findRouteByPath, getRouteConfigs } from '@/common/utils/route-config'
+
+const appRoutes = getRouteConfigs()
+
 /**
  * 处理路由守卫相关
- * @param props           ·
- * @returns
  */
 export function RouterGuard(props: { children: React.ReactNode }) {
   const { children } = props
@@ -13,11 +15,22 @@ export function RouterGuard(props: { children: React.ReactNode }) {
   const navigate = useNavigate()
 
   React.useEffect(() => {
-    if (location.pathname === '/') {
-      navigate('/dashboard')
+    const { pathname } = location
+
+    if (pathname === '/') {
+      navigate('/dashboard', { replace: true })
+      return
     }
 
-    console.log(location.pathname)
+    const route = findRouteByPath(appRoutes, pathname)
+    console.log(route, 'route')
+    if (!route) return
+
+    // 权限示例：有 permissions 时再接入 hasPermission
+    // const permissions = route.meta?.permissions
+    // if (permissions && !hasPermission(permissions)) {
+    //   navigate('/403', { replace: true })
+    // }
   }, [location, navigate])
 
   return <>{children}</>

@@ -1,10 +1,6 @@
 import type { MenuProps } from 'antd'
 
-type RouteModule = {
-  default: RouterConfig[]
-}
-
-const modules = import.meta.glob<RouteModule>('@/pages/**/routes.tsx', { eager: true })
+import { getRouteConfigs } from '@/common/utils/route-config'
 
 export interface MenuState {
   routes: RouterConfig[]
@@ -20,10 +16,6 @@ export type MenuAction =
       type: 'menu/set-routes'
       payload: RouterConfig[]
     }
-
-function getRouteConfigs(): RouterConfig[] {
-  return Object.values(modules).flatMap((module) => module.default ?? [])
-}
 
 function createMenuState(routes: RouterConfig[]): MenuState {
   return {
