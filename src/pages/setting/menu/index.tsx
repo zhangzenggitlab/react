@@ -4,7 +4,7 @@ import { Button, FilterForm, Panel, Table } from '@/components'
 import { addMenuDialog } from './dialog'
 import { type FilterValuesType, type MenuRowType } from './define'
 
-const Menu: BaseFc<unknown, { title: string }> = () => {
+const Menu = () => {
   const getMenuTableColumns: AntTableColumnsProps<MenuRowType>[] = [
     { dataIndex: 'name', title: '名称' },
     { dataIndex: 'permission', title: '权限码' },

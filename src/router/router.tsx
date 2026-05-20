@@ -1,28 +1,12 @@
-import { type ComponentType } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router'
 
 import BaseLogin from '@/base/login'
 import BaseHome from '@/base/home'
+import { getRouteConfigs } from '@/common/utils/route-config'
 import { LoadingPage } from './loading-page/loading-page'
 import { NotFound } from '@/base/not-found'
 import { ErrorPage } from '@/base/error-page'
 import Permission from '@/base/permission'
-
-type PageModule = {
-  default: ComponentType
-}
-
-type AppRouteConfig = Omit<RouteObject, 'children' | 'lazy' | 'Component' | 'element' | 'index'> & {
-  component?: Promise<PageModule>
-  children?: AppRouteConfig[]
-  index?: false
-}
-
-type RouteModule = {
-  default: AppRouteConfig[]
-}
-
-const modules = import.meta.glob<RouteModule>('@/pages/**/routes.tsx', { eager: true })
 
 export const router = createBrowserRouter([
   {
@@ -37,18 +21,19 @@ export const router = createBrowserRouter([
   },
 ])
 
+/** 注册模块内的路由 */
 function lazyLoad(): RouteObject[] {
-  return Object.values(modules).flatMap(({ default: routes }) => flattenRoutes(routes))
+  return flattenRoutes(getRouteConfigs())
 }
 
-function flattenRoutes(routes: AppRouteConfig[]): RouteObject[] {
+function flattenRoutes(routes: RouterConfig[]): RouteObject[] {
   return routes.flatMap(({ component, children, ...route }) => {
     const currentRoute = component
       ? [
           {
             ...route,
             lazy: async () => ({
-              element: <LoadingPage Child={component} />,
+              element: <LoadingPage Child={component as Promise<{ default: React.ComponentType }>} />,
             }),
           } satisfies RouteObject,
         ]

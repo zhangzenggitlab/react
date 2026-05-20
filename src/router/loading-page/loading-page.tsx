@@ -11,12 +11,10 @@ export const LoadingPage = (props: { Child: Promise<{ default: React.ComponentTy
 
   React.useEffect(() => {
     Child.then(({ default: Component }) => {
-      if ((Component as BaseFc<unknown, unknown>).beforeEnter) {
+      if (isBaseFc(Component)) {
         setElement(<Spin spinning={true} indicator={<LoadingOutlined spin />} />)
         ;(Component as BaseFc<unknown, unknown>).beforeEnter?.().then((res) => {
-          console.log('res', res)
-
-          setElement(<Component />)
+          setElement(<Component {...(res as unknown as Record<string, unknown>)} />)
         })
       } else {
         setElement(<Component />)
@@ -25,4 +23,8 @@ export const LoadingPage = (props: { Child: Promise<{ default: React.ComponentTy
   }, [Child])
 
   return element
+}
+
+function isBaseFc(component: React.ComponentType): component is BaseFc<unknown, Record<string, unknown>> {
+  return 'beforeEnter' in component && typeof (component as BaseFc<unknown, unknown>).beforeEnter === 'function'
 }

@@ -23,7 +23,6 @@ export function RouterGuard(props: { children: React.ReactNode }) {
     }
 
     const route = findRouteByPath(appRoutes, pathname)
-    console.log(route, 'route')
     if (!route) return
 
     // 权限示例：有 permissions 时再接入 hasPermission

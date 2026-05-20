@@ -6,14 +6,15 @@ type RouteModule = {
 
 const modules = import.meta.glob<RouteModule>('@/pages/**/routes.tsx', { eager: true })
 
-/** 聚合所有页面路由配置（与菜单同源） */
+const routeConfigs = Object.values(modules).flatMap((module) => module.default ?? [])
+
+/** 聚合所有页面路由配置（与菜单、router 同源） */
 export function getRouteConfigs(): RouterConfig[] {
-  return Object.values(modules).flatMap((module) => module.default ?? [])
+  return routeConfigs
 }
 
 export function normalizePath(path: string) {
-  if (!path) return '/'
-  if (path === '/') return '/'
+  if (!path || path === '/') return '/'
   return path.replace(/\/+$/, '')
 }
 
@@ -24,7 +25,7 @@ export function isRouteMatched(routePath: string, pathname: string) {
 
   if (matchPath({ path: route, end: true }, current)) return true
 
-  return current === route || current.startsWith(`${route}/`)
+  return route !== '/' && current.startsWith(`${route}/`)
 }
 
 /** 从根到当前页的匹配链路（面包屑、层级 meta） */
