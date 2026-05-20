@@ -5,7 +5,7 @@ import { Outlet } from 'react-router-dom'
 import logo from '@/assets/logo.svg'
 import BaseMenu from '@/base/menu'
 import UserInfo from '@/base/user-info'
-import LayoutBreadcrumb from '../../breadcrumb'
+import LayoutBreadcrumb from '@/base/breadcrumb'
 
 /** 左右布局 */
 export function LeftRightLayout() {

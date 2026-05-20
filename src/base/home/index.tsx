@@ -1,4 +1,4 @@
-import { LeftRightLayout } from '@/base/layouts'
+import { LeftRightLayout } from '@/layouts'
 import { RouterGuard } from '@/router'
 
 export default function Home() {

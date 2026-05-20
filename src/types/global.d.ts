@@ -51,6 +51,8 @@ declare global {
     sort?: number
     /** 权限码 */
     permissions?: string[] | string
+    /** 是否是抽屉路由 */
+    // isDrawer?: boolean
   }
 
   /**

@@ -1,4 +1,4 @@
-import { Drawer as AntDrawer, DrawerProps as AntDrawerProps } from 'antd'
+import { Drawer as AntDrawer, type DrawerProps as AntDrawerProps } from 'antd'
 import { clsx } from 'clsx'
 
 export interface DrawerProps extends AntDrawerProps {
@@ -9,12 +9,12 @@ export interface DrawerProps extends AntDrawerProps {
 export const Drawer = (props: DrawerProps) => {
   const { children = null, title = '', maskClosable = true } = props
 
-  return (<AntDrawer maskClosable={maskClosable} {...props}>
-    <div className={clsx('flex between')}>
-      <span>{title}</span>
-    </div>
-    {children}
-  </AntDrawer>)
+  return (
+    <AntDrawer maskClosable={maskClosable} {...props}>
+      <div className={clsx('flex justify-between')}>
+        <span>{title}</span>
+      </div>
+      {children}
+    </AntDrawer>
+  )
 }
-
-
