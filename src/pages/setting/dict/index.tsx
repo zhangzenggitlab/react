@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { DatePicker, Form, Input, Popconfirm, Select, Tag, message } from 'antd'
+import { useNavigate } from 'react-router-dom'
 
 import { Button, FilterForm, Panel, Table } from '@/components'
 import type { DictItem, DictSearchFormValues, DictStatusType } from '@/common/api/dict'
@@ -13,6 +14,7 @@ const statusOptions = [
 const Dict = () => {
   const [form] = Form.useForm<DictSearchFormValues>()
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([])
+  const navigate = useNavigate()
 
   const { getData, data, loading } = $.hooks.useRequest($.api.getDictList, {}, true)
   const { pagination, onReset, setTotal, page, pageSize, onResetSearch } = $.hooks.usePagination(onSearch)
@@ -74,7 +76,12 @@ const Dict = () => {
   }
 
   function openItems(record: DictItem) {
-    message.info(`字典数据：${record.type}（待接入详情页）`)
+    navigate(`/setting/dict/data/${encodeURIComponent(record.type)}`, {
+      state: {
+        dictName: record.name,
+        dictType: record.type,
+      },
+    })
   }
 
   const columns: AntTableColumnsProps<DictItem>[] = [

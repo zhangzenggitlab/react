@@ -53,6 +53,17 @@ const routes: RouterConfig[] = [
         name: 'setting-dict',
         path: '/setting/dict',
         component: () => import('@/pages/setting/dict'),
+        children: [
+          {
+            path: '/setting/dict/data/:dictType',
+            name: 'setting-dict-data',
+            title: '字典数据',
+            component: () => import('@/pages/setting/dict/data'),
+            meta: {
+              hideMenu: true,
+            },
+          },
+        ],
       },
     ],
     icon: <SettingOutlined />,
