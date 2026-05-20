@@ -18,7 +18,7 @@ const Login = () => {
   const [form] = Form.useForm<LoginFormValues>()
 
   useEffect(() => {
-    const token = sessionStorage.getItem('token')
+    const token = localStorage.getItem('token')
     if (token) {
       navigate('/dashboard', { replace: true })
     }
@@ -29,7 +29,7 @@ const Login = () => {
     const data = await $.api.PostApiAiUserLogin({ account, password })
 
     if (data?.token) {
-      sessionStorage.setItem('token', data.token)
+      localStorage.setItem('token', data.token)
     }
 
     message.success('登录成功')
