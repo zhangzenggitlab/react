@@ -13,14 +13,14 @@ const routes: RouterConfig[] = [
         title: '用户管理',
         name: 'setting-user',
         path: '/setting/user',
-        component: import('@/pages/setting/user'),
+        component: () => import('@/pages/setting/user'),
         drawer: [{ name: 'setting-user-details' }],
         children: [
           {
             path: '/setting/user/details/:id',
             name: 'setting-user-details',
             title: '用户详情',
-            component: import('@/pages/setting/user/details'),
+            component: () => import('@/pages/setting/user/details'),
             meta: {
               hideMenu: true,
             },
@@ -31,7 +31,7 @@ const routes: RouterConfig[] = [
         title: '菜单管理',
         name: 'setting-menu',
         path: '/setting/menu',
-        component: import('@/pages/setting/menu'),
+        component: () => import('@/pages/setting/menu'),
         meta: {
           permissions: 'setting:menu',
         },
@@ -40,13 +40,13 @@ const routes: RouterConfig[] = [
         title: '角色管理',
         name: 'setting-role',
         path: '/setting/role',
-        component: import('@/pages/setting/role'),
+        component: () => import('@/pages/setting/role'),
       },
       {
         title: '部门管理',
         name: 'setting-department',
         path: '/setting/department',
-        component: import('@/pages/setting/departmemt'),
+        component: () => import('@/pages/setting/departmemt'),
       },
     ],
     icon: <SettingOutlined />,

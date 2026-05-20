@@ -3,27 +3,37 @@ import { Spin } from 'antd'
 import { LoadingOutlined } from '@ant-design/icons'
 import { useParams } from 'react-router'
 
-export const LoadingPage = (props: { Child: Promise<{ default: React.ComponentType }> }): React.ReactElement => {
+export const LoadingPage = (props: { Child: () => Promise<{ default: React.ComponentType }> }): React.ReactElement => {
   const { Child } = props
 
   const params = useParams()
+  const paramsKey = JSON.stringify(params)
 
   const [element, setElement] = React.useState<React.ReactElement>(
     <Spin spinning={true} indicator={<LoadingOutlined spin />} />
   )
 
   React.useEffect(() => {
-    Child.then(({ default: Component }) => {
+    let ignore = false
+    const routeParams = JSON.parse(paramsKey) as Record<string, string | undefined>
+
+    Child().then(({ default: Component }) => {
+      if (ignore) return
+
       if (isBaseFc(Component)) {
-        setElement(<Spin spinning={true} indicator={<LoadingOutlined spin />} />)
-        ;(Component as BaseFc<unknown, unknown>).beforeEnter?.({ ...params }).then((res) => {
+        ;(Component as BaseFc<unknown, unknown>).beforeEnter?.({ ...routeParams }).then((res) => {
+          if (ignore) return
           setElement(<Component {...(res as unknown as Record<string, unknown>)} />)
         })
       } else {
         setElement(<Component />)
       }
     })
-  }, [Child])
+
+    return () => {
+      ignore = true
+    }
+  }, [Child, paramsKey])
 
   return element
 }

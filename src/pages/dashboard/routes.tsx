@@ -5,7 +5,7 @@ const routes: RouterConfig[] = [
     title: '工作台',
     name: 'dashboard',
     path: '/dashboard',
-    component: import('@/pages/dashboard'),
+    component: () => import('@/pages/dashboard'),
     icon: <HomeOutlined />,
     meta: {
       hideBreadcrumb: true,

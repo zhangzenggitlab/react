@@ -11,6 +11,7 @@ const srcPath = path.resolve(rootPath, 'src')
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, rootPath)
+  const isDev = mode === 'development'
 
   return {
     server: {
@@ -27,16 +28,29 @@ export default defineConfig(({ mode }) => {
         '@': srcPath,
       },
     },
+    build: {
+      rolldownOptions: {
+        transform: {
+          inject: {
+            $: [path.join(srcPath, 'common'), '*'],
+          },
+        },
+      },
+    },
     plugins: [
       tailwindcss(),
       react(),
       babel({ presets: [reactCompilerPreset()] }),
-      inject({
-        modules: {
-          $: [path.join(srcPath, 'common'), '*'],
-        },
-        include: ['**/*.ts', '**/*.tsx'],
-      }),
+      ...(isDev
+        ? [
+            inject({
+              modules: {
+                $: [path.join(srcPath, 'common'), '*'],
+              },
+              include: ['**/*.ts', '**/*.tsx'],
+            }),
+          ]
+        : []),
     ],
   }
 })
