@@ -16,7 +16,7 @@ export function useFetchStream(props: useFetchStreamProps) {
   fetchEventSource(url, {
     signal: controller.signal,
     headers: {
-      token: sessionStorage.getItem('token') ?? '',
+      token: localStorage.getItem('token') ?? '',
       Accept: 'text/event-stream',
       'Content-Type': 'application/json',
       ...headers,

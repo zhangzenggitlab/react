@@ -17,7 +17,7 @@ export const Upload = (props: UploadProps) => {
     children = null,
     action = '/cos/upload',
     onSuccess = () => {},
-    headers = { token: sessionStorage.getItem('token') || '' },
+    headers = { token: localStorage.getItem('token') || '' },
     ...prop
   } = props
 

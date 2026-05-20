@@ -16,7 +16,7 @@ export function RouterGuard(props: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     const { pathname } = location
-    const token = sessionStorage.getItem('token')
+    const token = localStorage.getItem('token')
 
     if (!token) {
       navigate('/login', { replace: true })
