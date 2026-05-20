@@ -2,6 +2,7 @@ import { clsx } from 'clsx'
 import { css } from '@emotion/css'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { Checkbox, Form, Input, Tabs, theme, Flex, message } from 'antd'
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { Button } from '@/components'
@@ -16,12 +17,19 @@ const Login = () => {
   const { colorPrimary } = theme.getDesignToken()
   const [form] = Form.useForm<LoginFormValues>()
 
+  useEffect(() => {
+    const token = sessionStorage.getItem('token')
+    if (token) {
+      navigate('/dashboard', { replace: true })
+    }
+  }, [navigate])
+
   async function handleLogin(values: LoginFormValues) {
     const { account, password } = values
     const data = await $.api.PostApiAiUserLogin({ account, password })
 
     if (data?.token) {
-      localStorage.setItem('token', data.token)
+      sessionStorage.setItem('token', data.token)
     }
 
     message.success('登录成功')

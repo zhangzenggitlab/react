@@ -67,7 +67,7 @@ function buildUrl(url: string, params?: Record<string, unknown>) {
 function buildHeaders(headers?: FetchProps['headers']): HeadersInit {
   return {
     ...globalConfig.headers,
-    token: localStorage.getItem('token') || '',
+    token: sessionStorage.getItem('token') || '',
     ...headers,
   } as HeadersInit
 }
