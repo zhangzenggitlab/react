@@ -32,6 +32,9 @@ const routes: RouterConfig[] = [
         name: 'setting-menu',
         path: '/setting/menu',
         component: import('@/pages/setting/menu'),
+        meta: {
+          permissions: 'setting:menu',
+        },
       },
       {
         title: '角色管理',

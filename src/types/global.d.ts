@@ -49,6 +49,8 @@ declare global {
     loading?: 'skeleton' | 'spin'
     /** 排序 */
     sort?: number
+    /** 权限码 */
+    permissions?: string[] | string
   }
 
   interface BaseFc<B, P> extends React.FC<P & B & BasePage> {
