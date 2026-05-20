@@ -11,6 +11,8 @@ import { normalizePath } from '@/common/utils/route-config'
  * @param props
  */
 export function DrawerPage<T>(props: BasePage & T) {
+  const { title } = props.router
+
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -18,18 +20,22 @@ export function DrawerPage<T>(props: BasePage & T) {
   const parentPath = normalizePath(props.router?.path ?? '/')
 
   return (
-    <>
+    <div>
       {props.children}
       <Drawer
+        title={title}
         size={'80%'}
         open={open}
         extra={<Button type={'link'}> 打开新窗口 </Button>}
         className={clsx(baseLayout, 'base-layout')}
+        styles={{ body: { background: 'linear-gradient(#f5f5f5, #f5f5f5 28%)', padding: 6 } }}
         onClose={() => navigate(parentPath)}
       >
-        <Outlet />
+        <div style={{ width: '100%', height: '100%' }}>
+          <Outlet />
+        </div>
       </Drawer>
-    </>
+    </div>
   )
 }
 

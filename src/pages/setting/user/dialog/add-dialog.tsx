@@ -18,11 +18,15 @@ type FormValues = {
   departmentId: number
 }
 
-class AddDialog extends BaseModal<ModalProps, FormValues> {
+class AddDialog extends BaseModal<ModalProps, FormValues, unknown> {
   options: BaseModelOptionsType = {
     title: '新增用户',
     width: 500,
     onOk: this.submit.bind(this),
+  }
+
+  constructor() {
+    super({})
   }
 
   private formRef = React.createRef<FormInstance<FormValues>>()
@@ -31,7 +35,9 @@ class AddDialog extends BaseModal<ModalProps, FormValues> {
     return this.formRef.current?.validateFields()
   }
 
-  render(renderProps: ModalProps) {
+  async beforeRender() {}
+
+  renderComponent(renderProps: ModalProps) {
     const { initialValues } = renderProps
 
     return (

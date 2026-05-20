@@ -3,8 +3,11 @@ import { Spin } from 'antd'
 import { LoadingOutlined } from '@ant-design/icons'
 import { useParams } from 'react-router'
 
-export const LoadingPage = (props: { Child: () => Promise<{ default: React.ComponentType }> }): React.ReactElement => {
-  const { Child } = props
+export const LoadingPage = (props: {
+  Child: () => Promise<{ default: React.ComponentType }>
+  title: string
+}): React.ReactElement => {
+  const { Child, title } = props
 
   const params = useParams()
   const paramsKey = JSON.stringify(params)
@@ -23,7 +26,7 @@ export const LoadingPage = (props: { Child: () => Promise<{ default: React.Compo
       if (isBaseFc(Component)) {
         ;(Component as BaseFc<unknown, unknown>).beforeEnter?.({ ...routeParams }).then((res) => {
           if (ignore) return
-          setElement(<Component {...(res as unknown as Record<string, unknown>)} />)
+          setElement(<Component title={title} {...(res as unknown as Record<string, unknown>)} />)
         })
       } else {
         setElement(<Component />)
@@ -33,7 +36,7 @@ export const LoadingPage = (props: { Child: () => Promise<{ default: React.Compo
     return () => {
       ignore = true
     }
-  }, [Child, paramsKey])
+  }, [])
 
   return element
 }

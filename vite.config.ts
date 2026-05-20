@@ -1,17 +1,19 @@
 import { defineConfig, loadEnv } from 'vite'
-import react, { reactCompilerPreset } from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
+import react from '@vitejs/plugin-react'
 import path from 'path'
 import inject from '@rollup/plugin-inject'
 import tailwindcss from '@tailwindcss/vite'
+import viteCompression from 'vite-plugin-compression'
+import { createInjectModules } from './build/inject-modules'
+import { vendorChunks } from './build/vendor-chunks'
 
 const rootPath = process.cwd()
 const srcPath = path.resolve(rootPath, 'src')
+const injectModules = createInjectModules(srcPath)
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, rootPath)
-  const isDev = mode === 'development'
 
   return {
     server: {
@@ -21,7 +23,7 @@ export default defineConfig(({ mode }) => {
     define: {
       TITLE: JSON.stringify(env.VITE_TITLE),
       DESCRIPTION: JSON.stringify(env.VITE_DESCRIPTION),
-      API_URL: JSON.stringify(env.VITE_API_URL ?? 'http://node-api.zzyun.xin'),
+      API_URL: JSON.stringify(env.VITE_API_URL),
     },
     resolve: {
       alias: {
@@ -32,25 +34,30 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         transform: {
           inject: {
-            $: [path.join(srcPath, 'common'), '*'],
+            ...injectModules,
           },
+        },
+        output: {
+          manualChunks: vendorChunks,
         },
       },
     },
     plugins: [
       tailwindcss(),
       react(),
-      babel({ presets: [reactCompilerPreset()] }),
-      ...(isDev
+      ...(mode === 'development'
         ? [
             inject({
-              modules: {
-                $: [path.join(srcPath, 'common'), '*'],
-              },
+              modules: injectModules,
               include: ['**/*.ts', '**/*.tsx'],
             }),
           ]
         : []),
+      viteCompression({
+        algorithm: 'gzip',
+        ext: '.gz',
+        deleteOriginFile: false,
+      }),
     ],
   }
 })

@@ -37,8 +37,10 @@ function flattenRoutes(routes: RouterConfig[]): RouteObject[] {
             ...route,
             ...(drawerRoutes.length ? { children: drawerRoutes } : {}),
             lazy: async () => {
-              const element = <LoadingPage Child={component} />
+              console.log(' title={route.title', route)
               const routerConfig = { ...route, drawer, children } as RouterConfig
+
+              const element = <LoadingPage Child={component} title={route.title} />
 
               if (drawer?.length) {
                 return {
@@ -69,7 +71,7 @@ function registerDrawer(drawer: DrawerProps[], children: RouterConfig[]): RouteO
       {
         path: `preview${child.path}`,
         lazy: async () => ({
-          element: <LoadingPage Child={child.component} />,
+          element: <LoadingPage Child={child.component} title={child.title} />,
         }),
       } satisfies RouteObject,
     ]

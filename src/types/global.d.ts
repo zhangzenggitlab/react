@@ -58,7 +58,7 @@ declare global {
   /**
    * 页面基类，需要loading前置数据时，需要实现beforeEnter方法
    */
-  interface BaseFc<B, P> extends React.FC<P & B & BasePage> {
+  interface BaseFc<B = unknown, P = unknown> extends React.FC<P & B & BasePage> {
     /**
      * 在页面进入之前触发,用来加载页面前置数据
      * B => beforeEnter参数类型,如详情页需要传递id,之后查询详情,在异步函数调用结束之前不会显示组件(可用来做骨架屏或者loading)
