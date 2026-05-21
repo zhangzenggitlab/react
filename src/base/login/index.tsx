@@ -33,7 +33,7 @@ const Login = () => {
     }
 
     message.success('登录成功')
-    navigate('/dashboard')
+    navigate('/welcome', { replace: true })
   }
   return (
     <div

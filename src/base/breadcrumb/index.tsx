@@ -38,9 +38,21 @@ function buildBreadcrumbItems(routes: RouterConfig[], pathname: string) {
     },
     ...visibleChain.map((route, index) => {
       const isLast = index === visibleChain.length - 1
+      const targetPath = getBreadcrumbTargetPath(route)
       return {
-        title: isLast ? route.title : <Link to={route.path}>{route.title}</Link>,
+        title: isLast ? route.title : <Link to={targetPath}>{route.title}</Link>,
       }
     }),
   ]
+}
+
+function getBreadcrumbTargetPath(route: RouterConfig): string {
+  // 面包屑点击父级时，优先跳转到其第一个可见子菜单
+  const firstVisibleChild = [...(route.children ?? [])]
+    .filter((child) => !child.meta?.hideMenu)
+    .sort((a, b) => (a.meta?.sort ?? Infinity) - (b.meta?.sort ?? Infinity))[0]
+
+  if (!firstVisibleChild) return route.path
+
+  return getBreadcrumbTargetPath(firstVisibleChild)
 }

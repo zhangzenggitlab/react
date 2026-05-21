@@ -24,12 +24,14 @@ export function RouterGuard(props: { children: React.ReactNode }) {
     }
 
     if (pathname === '/') {
-      navigate('/dashboard', { replace: true })
+      navigate('/welcome', { replace: true })
       return
     }
 
     const route = findRouteByPath(appRoutes, pathname)
     if (!route) return
+
+    document.title = route.title || TITLE
 
     // 权限示例：有 permissions 时再接入 hasPermission
     // const permissions = route.meta?.permissions

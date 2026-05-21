@@ -1,4 +1,4 @@
-export type SettingsMenuKey = 'basic' | 'security'
+export type SettingsMenuKey = 'basic' | 'security' | 'password'
 
 export type BasicFormValues = {
   email: string
@@ -65,9 +65,11 @@ export const securityItems: SecurityItemType[] = [
 export const settingsMenuItems: { key: SettingsMenuKey; label: string }[] = [
   { key: 'basic', label: '基本设置' },
   { key: 'security', label: '安全设置' },
+  { key: 'password', label: '修改密码' },
 ]
 
 export const settingsMenuTitleMap: Record<SettingsMenuKey, string> = {
   basic: '基本设置',
   security: '安全设置',
+  password: '修改密码',
 }
