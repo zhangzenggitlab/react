@@ -11,13 +11,13 @@ import { normalizePath } from '@/common/utils/route-config'
  * @param props
  */
 export function DrawerPage<T>(props: BasePage & T) {
-  const { title } = props.router
-
   const location = useLocation()
   const navigate = useNavigate()
+  const router = props.router
+  const title = router?.title ?? ''
 
-  const open = isDrawerPreviewOpen(props.router, location.pathname)
-  const parentPath = normalizePath(props.router?.path ?? '/')
+  const open = isDrawerPreviewOpen(router, location.pathname)
+  const parentPath = normalizePath(router?.path ?? '/')
   const openInNewWindowPath = getOpenInNewWindowPath(location.pathname, parentPath)
 
   function onOpenInNewWindow() {

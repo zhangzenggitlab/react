@@ -9,7 +9,7 @@ const spin = (
   </div>
 )
 export const LoadingPage = (props: {
-  Child: () => Promise<{ default: React.ComponentType }>
+  Child: () => Promise<RouteComponentModule>
   title: string
 }): React.ReactElement => {
   const { Child, title } = props
@@ -28,12 +28,14 @@ export const LoadingPage = (props: {
       if (ignore) return
 
       if (isBaseFc(Component)) {
-        ;(Component as BaseFc<unknown, unknown>).beforeEnter?.({ ...routeParams }).then((res) => {
+        Component.beforeEnter({ ...routeParams }).then((res) => {
           if (ignore) return
-          setElement(<Component title={title} {...(res as unknown as Record<string, unknown>)} />)
+          const PageComponent = Component as React.ComponentType<BasePage & Record<string, unknown>>
+          setElement(<PageComponent title={title} {...res} />)
         })
       } else {
-        setElement(<Component />)
+        const PageComponent = Component as React.ComponentType
+        setElement(<PageComponent />)
       }
     })
 
@@ -45,6 +47,6 @@ export const LoadingPage = (props: {
   return element
 }
 
-function isBaseFc(component: React.ComponentType): component is BaseFc<unknown, Record<string, unknown>> {
-  return 'beforeEnter' in component && typeof (component as BaseFc<unknown, unknown>).beforeEnter === 'function'
+function isBaseFc(component: RouteComponent): component is BaseFc<object, Record<string, unknown>> {
+  return 'beforeEnter' in component && typeof component.beforeEnter === 'function'
 }
