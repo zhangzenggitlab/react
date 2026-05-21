@@ -31,6 +31,13 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
+      minify: 'esbuild',
+      esbuild: {
+        drop: ['console', 'debugger'],
+      },
+      sourcemap: false,
+      cssCodeSplit: true,
+      chunkSizeWarningLimit: 800,
       rolldownOptions: {
         transform: {
           inject: {
@@ -56,6 +63,11 @@ export default defineConfig(({ mode }) => {
       viteCompression({
         algorithm: 'gzip',
         ext: '.gz',
+        deleteOriginFile: false,
+      }),
+      viteCompression({
+        algorithm: 'brotliCompress',
+        ext: '.br',
         deleteOriginFile: false,
       }),
     ],
