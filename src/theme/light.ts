@@ -21,6 +21,7 @@ export const lightTheme: ThemeConfig = {
       subMenuItemBorderRadius: 8,
       itemHeight: 40,
       itemMarginBlock: 4,
+
       collapsedWidth: 64,
       activeBarWidth: 0,
       activeBarHeight: 0,

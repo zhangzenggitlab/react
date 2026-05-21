@@ -1,12 +1,12 @@
-import { HomeOutlined } from '@ant-design/icons'
+import { DashboardOutlined } from '@ant-design/icons'
 
 const routes: RouterConfig[] = [
   {
-    title: '工作台',
+    title: '分析页',
     name: 'dashboard',
     path: '/dashboard',
     component: () => import('@/pages/dashboard'),
-    icon: <HomeOutlined />,
+    icon: <DashboardOutlined />,
     meta: {
       hideBreadcrumb: true,
       sort: 1,

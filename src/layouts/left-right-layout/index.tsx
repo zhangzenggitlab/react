@@ -1,5 +1,6 @@
 import React from 'react'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons'
+import { theme } from 'antd'
 import { Outlet } from 'react-router-dom'
 
 import logo from '@/assets/logo.svg'
@@ -10,22 +11,28 @@ import LayoutBreadcrumb from '@/base/breadcrumb'
 /** 左右布局 */
 export function LeftRightLayout() {
   const [collapsed, setCollapsed] = React.useState(true)
+  const { boxShadowTertiary, colorTextHeading } = theme.getDesignToken()
 
   return (
     <div className="relative flex h-full">
       <aside
-        className={`flex h-full shrink-0 flex-col border-r border-[rgba(5,5,5,0.06)] transition-all duration-200 ${
+        className={`bg-white flex h-full shrink-0 flex-col  transition-all duration-200 ${
           collapsed ? 'w-[64px]' : 'w-64'
         }`}
+        style={{ boxShadow: boxShadowTertiary }}
       >
-        <div className="flex h-14 border-b border-[rgba(5,5,5,0.06)] items-center gap-3 px-4">
+        <div className="flex h-14 items-center gap-3 px-4">
           <img src={logo} alt="logo" className="size-6" />
-          {!collapsed && <strong className="text-base text-gray-800">{TITLE}</strong>}
+          {!collapsed && (
+            <strong className="text-base" style={{ color: colorTextHeading }}>
+              {TITLE}
+            </strong>
+          )}
         </div>
 
         <BaseMenu className="flex-1 overflow-y-auto" collapsed={collapsed} />
 
-        <div className="shrink-0 border-t border-[rgba(5,5,5,0.06)] p-3">
+        <div className="shrink-0 p-3">
           <UserInfo collapsed={collapsed} />
         </div>
       </aside>

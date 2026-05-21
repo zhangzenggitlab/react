@@ -94,6 +94,65 @@ function SecuritySettings(): React.JSX.Element {
   )
 }
 
+type ChangePasswordFormValues = {
+  oldPassword: string
+  newPassword: string
+  confirmNewPassword: string
+}
+
+function PasswordSettings(): React.JSX.Element {
+  const [form] = Form.useForm<ChangePasswordFormValues>()
+
+  return (
+    <Form
+      className="max-w-[420px] p-4"
+      form={form}
+      layout="vertical"
+      onFinish={(values) => {
+        console.log('修改密码:', values)
+      }}
+    >
+      <Form.Item
+        label="旧密码"
+        name="oldPassword"
+        rules={[{ required: true, message: '请输入旧密码' }]}
+      >
+        <Input.Password placeholder="请输入旧密码" />
+      </Form.Item>
+      <Form.Item
+        label="新密码"
+        name="newPassword"
+        rules={[{ required: true, message: '请输入新密码' }]}
+      >
+        <Input.Password placeholder="请输入新密码" />
+      </Form.Item>
+      <Form.Item
+        label="再次输入新密码"
+        name="confirmNewPassword"
+        dependencies={['newPassword']}
+        rules={[
+          { required: true, message: '请再次输入新密码' },
+          ({ getFieldValue }) => ({
+            validator(_, value) {
+              if (!value || getFieldValue('newPassword') === value) {
+                return Promise.resolve()
+              }
+              return Promise.reject(new Error('两次输入的新密码不一致'))
+            },
+          }),
+        ]}
+      >
+        <Input.Password placeholder="请再次输入新密码" />
+      </Form.Item>
+      <Form.Item>
+        <Button type="primary" htmlType="submit">
+          更新密码
+        </Button>
+      </Form.Item>
+    </Form>
+  )
+}
+
 export default function AccountSettings(): React.JSX.Element {
   const [activeKey, setActiveKey] = useState<SettingsMenuKey>('basic')
 
@@ -109,7 +168,13 @@ export default function AccountSettings(): React.JSX.Element {
           />
         </div>
         <Panel.Item title={settingsMenuTitleMap[activeKey]} className="w-full">
-          {activeKey === 'basic' ? <BasicSettings /> : <SecuritySettings />}
+          {activeKey === 'basic' ? (
+            <BasicSettings />
+          ) : activeKey === 'security' ? (
+            <SecuritySettings />
+          ) : (
+            <PasswordSettings />
+          )}
         </Panel.Item>
       </div>
     </Panel>
