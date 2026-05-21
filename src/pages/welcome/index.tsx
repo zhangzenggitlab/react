@@ -15,6 +15,40 @@ const routeSnippet = `const routes: RouterConfig[] = [
   }
 ]`
 
+const dialogSnippet = `import { BaseModal, Button } from '@/components'
+
+type UserDialogOptions = {
+  userId: string
+}
+
+// 定义一个弹窗组件，继承自 BaseModal
+class UserDialog extends BaseModal<UserDialogOptions, { confirmed: boolean }, { userName: string }> {
+  options = {
+    title: '用户信息',
+    width: 520,
+    onOk: async () => {
+      await $.api.user.update()
+      return { confirmed: true }
+    },
+  }
+
+  async beforeRender(options?: UserDialogOptions) {
+    const res = await $.api.user.detail({ id: options?.userId })
+    return { userName: res.name }
+  }
+
+  renderComponent(renderProps: UserDialogOptions & { userName: string }) {
+    return <div>当前用户：{renderProps.userName}</div>
+  }
+}
+
+const userDialog = new UserDialog()
+
+// 使用方式
+export default function DialogDemo() {
+  return <Button onClick={() => userDialog.open({ userId: '1001' })}>打开 Dialog</Button>
+}`
+
 const keywordSet = new Set(['const', 'type', 'interface', 'import', 'from', 'return'])
 const tokenPattern =
   /(\/\/.*$)|('[^']*'|"[^"]*"|`[^`]*`)|\b(const|type|interface|import|from|return)\b|\b\d+\b|([{}()[\],.:])/gm
@@ -287,6 +321,17 @@ export default function Welcome() {
             </List.Item>
           )}
         />
+      </Panel.Item>
+
+      <Panel.Item>
+        <Title level={4}>5. Dialog（Modal）用法教程</Title>
+        <Paragraph>
+          复杂弹窗建议继承 <Text code>BaseModal</Text>，将弹窗配置、前置数据加载和内容渲染拆分到类中，页面里只调用{' '}
+          <Text code>open()</Text>。
+        </Paragraph>
+        <Card size="small" title="基础示例">
+          <CodeBlock code={dialogSnippet} />
+        </Card>
       </Panel.Item>
     </Panel>
   )
