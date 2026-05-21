@@ -65,12 +65,13 @@ function registerDrawer(drawer: DrawerProps[], children: RouterConfig[]): RouteO
   return drawer.flatMap((item) => {
     const child = children.find((c) => c.name === item.name)
     if (!child?.component) return []
+    const component = child.component
 
     return [
       {
         path: `preview${child.path}`,
         lazy: async () => ({
-          element: <LoadingPage Child={child.component} title={child.title} />,
+          element: <LoadingPage Child={component} title={child.title} />,
         }),
       } satisfies RouteObject,
     ]

@@ -27,7 +27,7 @@ declare global {
     /** 路由路径 */
     path: string
     /** 路由组件 */
-    component?: () => Promise<{ default: React.ComponentType }>
+    component?: () => Promise<RouteComponentModule>
     /** 路由图标 */
     icon?: React.ReactNode
     /** 子路由 */
@@ -36,6 +36,12 @@ declare global {
     meta?: RouterConfigMeta
     /** 支持抽屉形式打开的组件 */
     drawer?: DrawerProps[]
+  }
+
+  type RouteComponent = React.ComponentType<unknown>
+
+  type RouteComponentModule = {
+    default: RouteComponent
   }
 
   type RouterConfigMeta = {
