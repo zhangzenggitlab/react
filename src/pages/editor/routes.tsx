@@ -9,6 +9,7 @@ const routes: RouterConfig[] = [
     icon: <EditOutlined />,
     meta: {
       sort: 3,
+      hideMenu: true,
     },
   },
 ]
