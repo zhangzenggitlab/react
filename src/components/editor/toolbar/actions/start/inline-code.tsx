@@ -1,6 +1,6 @@
 import { getSelectionFormat } from '@/components/editor/core/selection-format'
 import type { Editor } from '@/components/editor/core/editor'
-import { editorToolbarIcons } from '@/components/editor/svg'
+import { inlineCode } from '@/components/editor/svg'
 
 import { ToolbarButton } from './toolbar-button'
 
@@ -10,8 +10,9 @@ export function InlineCode(editor: Editor) {
   return (
     <ToolbarButton
       active={format.code}
-      icon={editorToolbarIcons.codeBlock}
+      icon={<img src={inlineCode.default} alt="inline-code" className="w-4 h-4" />}
       title="行内代码"
+      disabled={!editor.can().chain().focus().toggleCode().run()}
       onClick={() => editor.chain().focus().toggleCode().run()}
     />
   )

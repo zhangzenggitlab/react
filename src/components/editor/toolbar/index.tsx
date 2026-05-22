@@ -1,12 +1,30 @@
+import React from 'react'
+import { Tabs } from 'antd'
+
 import type { Editor } from '../core/editor'
+import { EditorToolbarGroupEnum } from '../define'
 
 export default function EditorToolbar({ editor }: { editor: Editor }) {
+  const [activeTab, setActiveTab] = React.useState<string>('1')
+
   return (
-    <div className="editor-toolbar mb-2 border-b border-gray-100 pb-2">
+    <div className="editor-toolbar border-b border-gray-100 ">
+      <Tabs
+        size="small"
+        items={[
+          { label: '开始', key: EditorToolbarGroupEnum.开始 },
+          { label: '插入', key: EditorToolbarGroupEnum.插入 },
+        ]}
+        activeKey={activeTab}
+        onChange={(key) => setActiveTab(key)}
+        indicator={{ align: 'center' }}
+      />
+
       <div className="flex flex-wrap items-center gap-1">
-        {editor.toolbarButtons.map((render, index) => (
-          <div key={`toolbar-button-${index}`}>{render(editor)}</div>
-        ))}
+        {activeTab === EditorToolbarGroupEnum.开始 &&
+          editor.startToolbarButtons?.map((render, index) => (
+            <div key={`toolbar-button-${index}`}>{render(editor)}</div>
+          ))}
       </div>
     </div>
   )

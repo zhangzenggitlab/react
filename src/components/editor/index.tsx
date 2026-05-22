@@ -3,7 +3,24 @@ import './assets/editor.css'
 
 import { Editor as TiptapEditor } from './core/editor'
 import EditorToolbar from './toolbar'
-import { Heading, Redo, RichTextStyles, TextAlign, Undo } from './toolbar/toolbar-button'
+import {
+  Undo,
+  Redo,
+  Font,
+  Text,
+  Heading,
+  Bold,
+  Italic,
+  Underline,
+  Strike,
+  InlineCode,
+  CodeBlock,
+  Highlight,
+  Link,
+  Superscript,
+  Subscript,
+  TextAlign,
+} from './toolbar/actions'
 
 export const Editor = () => {
   const editorElementRef = React.useRef<HTMLDivElement>(null)
@@ -14,9 +31,28 @@ export const Editor = () => {
   React.useEffect(() => {
     const editorInstance = new TiptapEditor({
       element: editorElementRef.current,
-      toolbarButtons: [Undo, Redo, Heading, RichTextStyles, TextAlign],
+      startToolbarButtons: [
+        Undo,
+        Redo,
+        Font,
+        Text,
+        Heading,
+        Bold,
+        Italic,
+        Underline,
+        Strike,
+        InlineCode,
+        CodeBlock,
+        Highlight,
+        Link,
+        Superscript,
+        Subscript,
+        TextAlign,
+      ],
+      insertToolbarButtons: [],
       content: '<h1>Hello, world!</h1>',
     })
+
     setEditorInstance(editorInstance)
     const handleChange = () => {
       forceUpdate((value) => value + 1)

@@ -8,8 +8,11 @@ import * as configExtensions from '../config'
 const builtinExtensions = Object.values(configExtensions)
 
 export class Editor extends TiptapEditor {
-  /** 工具栏按钮 */
-  toolbarButtons: ((editor: Editor) => React.ReactNode)[] = []
+  /** 开始工具栏按钮 */
+  startToolbarButtons: ((editor: Editor) => React.ReactNode)[] = []
+
+  /** 插入工具栏按钮 */
+  insertToolbarButtons: ((editor: Editor) => React.ReactNode)[] = []
 
   constructor(options: EditorOptionsType) {
     const { extensions = [], ...option } = options
@@ -21,6 +24,7 @@ export class Editor extends TiptapEditor {
       ...option,
     })
 
-    this.toolbarButtons = options.toolbarButtons ?? []
+    this.startToolbarButtons = options.startToolbarButtons ?? []
+    this.insertToolbarButtons = options.insertToolbarButtons ?? []
   }
 }

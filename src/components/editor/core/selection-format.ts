@@ -13,6 +13,8 @@ export interface SelectionFormat {
   superscript: boolean
   paragraph: boolean
   textAlign: string | null
+  fontFamily: string | null
+  fontSize: string | null
   headingLevel: HeadingLevel | null
   heading: Record<string, unknown>
   link: {
@@ -39,6 +41,7 @@ export function getSelectionFormat(editor: Editor): SelectionFormat {
   const heading = editor.getAttributes('heading') as { level?: unknown; textAlign?: string }
   const link = editor.getAttributes('link') as { href?: string }
   const paragraph = editor.getAttributes('paragraph') as { textAlign?: string }
+  const textStyle = editor.getAttributes('textStyle') as { fontFamily?: string; fontSize?: string }
   const headingLevel = editor.isActive('heading') ? parseHeadingLevel(heading.level) : null
   const textAlign = heading.textAlign ?? paragraph.textAlign ?? null
 
@@ -53,6 +56,8 @@ export function getSelectionFormat(editor: Editor): SelectionFormat {
     superscript: editor.isActive('superscript'),
     paragraph: editor.isActive('paragraph'),
     textAlign,
+    fontFamily: textStyle.fontFamily ?? null,
+    fontSize: textStyle.fontSize ?? null,
     headingLevel,
     heading,
     link: { href: link.href ?? null },

@@ -1,6 +1,6 @@
 import { getSelectionFormat } from '@/components/editor/core/selection-format'
 import type { Editor } from '@/components/editor/core/editor'
-import { editorToolbarIcons } from '@/components/editor/svg'
+import { link } from '@/components/editor/svg'
 
 import { ToolbarButton } from './toolbar-button'
 
@@ -26,7 +26,7 @@ export function Link(editor: Editor) {
   return (
     <ToolbarButton
       active={Boolean(format.link.href)}
-      icon={editorToolbarIcons.link}
+      icon={<img src={link.default} alt="link" className="w-4 h-4" />}
       title="链接"
       onClick={() => openLinkPrompt(editor)}
     />

@@ -1,6 +1,6 @@
 import { getSelectionFormat } from '@/components/editor/core/selection-format'
 import type { Editor } from '@/components/editor/core/editor'
-import { editorToolbarIcons } from '@/components/editor/svg'
+import { alignRight } from '@/components/editor/svg'
 
 import { ToolbarButton } from './toolbar-button'
 
@@ -10,7 +10,7 @@ export function AlignRight(editor: Editor) {
   return (
     <ToolbarButton
       active={format.textAlign === 'right'}
-      icon={editorToolbarIcons.alignRight}
+      icon={<img src={alignRight.default} alt="align-right" className="w-4 h-4" />}
       title="右对齐"
       onClick={() => editor.chain().focus().setTextAlign('right').run()}
     />
