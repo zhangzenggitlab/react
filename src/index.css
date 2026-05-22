@@ -13,13 +13,3 @@ body,
   overflow: hidden;
 }
 
-.editorRefs .ProseMirror {
-  outline: none;
-}
-
-.editorRefs .ProseMirror:focus,
-.editorRefs .ProseMirror-focused {
-  outline: none !important;
-  box-shadow: none !important;
-  border-color: transparent !important;
-}

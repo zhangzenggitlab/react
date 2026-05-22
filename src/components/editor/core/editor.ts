@@ -9,7 +9,7 @@ const builtinExtensions = Object.values(configExtensions)
 
 export class Editor extends TiptapEditor {
   /** 工具栏按钮 */
-  toolbarButtons: React.ReactNode[] = []
+  toolbarButtons: ((editor: Editor) => React.ReactNode)[] = []
 
   constructor(options: EditorOptionsType) {
     const { extensions = [], ...option } = options
@@ -21,9 +21,6 @@ export class Editor extends TiptapEditor {
       ...option,
     })
 
-    this.toolbarButtons =
-      options.toolbarButtons?.map((render, index) =>
-        React.createElement(React.Fragment, { key: `toolbar-button-${index}` }, render(this)),
-      ) ?? []
+    this.toolbarButtons = options.toolbarButtons ?? []
   }
 }

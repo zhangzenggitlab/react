@@ -19,6 +19,14 @@ function createSvgIcon(children: React.ReactNode) {
 }
 
 export const editorToolbarIcons = {
+  undo: createSvgIcon([
+    React.createElement('path', { key: 'undo-arrow', d: 'M9 10H4V5' }),
+    React.createElement('path', { key: 'undo-main', d: 'M4 10a8 8 0 1 1 2.3 5.7' }),
+  ]),
+  redo: createSvgIcon([
+    React.createElement('path', { key: 'redo-arrow', d: 'M15 10h5V5' }),
+    React.createElement('path', { key: 'redo-main', d: 'M20 10a8 8 0 1 0-2.3 5.7' }),
+  ]),
   heading: createSvgIcon([
     React.createElement('path', { key: 'h-left', d: 'M6 4v16' }),
     React.createElement('path', { key: 'h-right', d: 'M14 4v16' }),
@@ -32,6 +40,18 @@ export const editorToolbarIcons = {
     React.createElement('path', { key: 'i-top', d: 'M10 4h10' }),
     React.createElement('path', { key: 'i-main', d: 'M14 4l-4 16' }),
     React.createElement('path', { key: 'i-bottom', d: 'M4 20h10' }),
+  ]),
+  underline: createSvgIcon([
+    React.createElement('path', { key: 'u-main', d: 'M8 4v7a4 4 0 0 0 8 0V4' }),
+    React.createElement('path', { key: 'u-line', d: 'M5 20h14' }),
+  ]),
+  highlight: createSvgIcon([
+    React.createElement('path', { key: 'hl-pen', d: 'M5 16l8-8 3 3-8 8H5z' }),
+    React.createElement('path', { key: 'hl-line', d: 'M3 21h18' }),
+  ]),
+  link: createSvgIcon([
+    React.createElement('path', { key: 'link-left', d: 'M10 13a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 6l-1 1' }),
+    React.createElement('path', { key: 'link-right', d: 'M14 11a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6-6l1-1' }),
   ]),
   strike: createSvgIcon([
     React.createElement('path', { key: 's-top', d: 'M6 7.5c1.2-2 3.2-3 6-3 3.7 0 6 1.8 6 4.5' }),
@@ -66,6 +86,24 @@ export const editorToolbarIcons = {
     React.createElement('path', { key: 'hr-main', d: 'M4 12h16' }),
     React.createElement('path', { key: 'hr-left', d: 'M4 9v6' }),
     React.createElement('path', { key: 'hr-right', d: 'M20 9v6' }),
+  ]),
+  alignLeft: createSvgIcon([
+    React.createElement('path', { key: 'al-1', d: 'M4 6h16' }),
+    React.createElement('path', { key: 'al-2', d: 'M4 10h10' }),
+    React.createElement('path', { key: 'al-3', d: 'M4 14h16' }),
+    React.createElement('path', { key: 'al-4', d: 'M4 18h10' }),
+  ]),
+  alignCenter: createSvgIcon([
+    React.createElement('path', { key: 'ac-1', d: 'M4 6h16' }),
+    React.createElement('path', { key: 'ac-2', d: 'M7 10h10' }),
+    React.createElement('path', { key: 'ac-3', d: 'M4 14h16' }),
+    React.createElement('path', { key: 'ac-4', d: 'M7 18h10' }),
+  ]),
+  alignRight: createSvgIcon([
+    React.createElement('path', { key: 'ar-1', d: 'M4 6h16' }),
+    React.createElement('path', { key: 'ar-2', d: 'M10 10h10' }),
+    React.createElement('path', { key: 'ar-3', d: 'M4 14h16' }),
+    React.createElement('path', { key: 'ar-4', d: 'M10 18h10' }),
   ]),
   // Keep one extra icon style sample for later extension.
   paragraph: createSvgIcon(
