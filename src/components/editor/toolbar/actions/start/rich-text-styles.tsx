@@ -7,6 +7,7 @@ import { InlineCode } from './inline-code'
 import { CodeBlock } from './code-block'
 import { Underline } from './underline'
 import { Highlight } from './highlight'
+import { FontBackground } from './font-background'
 import { Link } from './link'
 import { Superscript } from './superscript'
 import { Subscript } from './subscript'
@@ -21,6 +22,7 @@ export function RichTextStyles(editor: Editor) {
       {CodeBlock(editor)}
       {Underline(editor)}
       {Highlight(editor)}
+      {FontBackground(editor)}
       {Link(editor)}
       {Superscript(editor)}
       {Subscript(editor)}

@@ -8,6 +8,8 @@ import {
   Redo,
   Font,
   Text,
+  LineHeight,
+  ParagraphSpacing,
   Heading,
   Bold,
   Italic,
@@ -16,10 +18,16 @@ import {
   InlineCode,
   CodeBlock,
   Highlight,
+  FontColor,
+  FontBackground,
   Link,
   Superscript,
   Subscript,
   TextAlign,
+  InsertLink,
+  Image as InsertImage,
+  InsertVideo,
+  InsertAudio,
 } from './toolbar/actions'
 
 export const Editor = () => {
@@ -44,12 +52,17 @@ export const Editor = () => {
         InlineCode,
         CodeBlock,
         Highlight,
+        FontColor,
+        FontBackground,
         Link,
         Superscript,
         Subscript,
         TextAlign,
+
+        LineHeight,
+        ParagraphSpacing,
       ],
-      insertToolbarButtons: [],
+      insertToolbarButtons: [InsertLink, InsertImage, InsertVideo, InsertAudio],
       content: '<h1>Hello, world!</h1>',
     })
 

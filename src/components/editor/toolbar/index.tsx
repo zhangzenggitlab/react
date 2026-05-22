@@ -4,6 +4,16 @@ import { Tabs } from 'antd'
 import type { Editor } from '../core/editor'
 import { EditorToolbarGroupEnum } from '../define'
 
+function ToolbarActionItem({
+  editor,
+  render,
+}: {
+  editor: Editor
+  render: (editor: Editor) => React.ReactNode
+}) {
+  return <>{render(editor)}</>
+}
+
 export default function EditorToolbar({ editor }: { editor: Editor }) {
   const [activeTab, setActiveTab] = React.useState<string>('1')
 
@@ -23,7 +33,15 @@ export default function EditorToolbar({ editor }: { editor: Editor }) {
       <div className="flex flex-wrap items-center gap-1">
         {activeTab === EditorToolbarGroupEnum.开始 &&
           editor.startToolbarButtons?.map((render, index) => (
-            <div key={`toolbar-button-${index}`}>{render(editor)}</div>
+            <div key={`toolbar-button-${index}`}>
+              <ToolbarActionItem editor={editor} render={render} />
+            </div>
+          ))}
+        {activeTab === EditorToolbarGroupEnum.插入 &&
+          editor.insertToolbarButtons?.map((render, index) => (
+            <div key={`toolbar-insert-button-${index}`}>
+              <ToolbarActionItem editor={editor} render={render} />
+            </div>
           ))}
       </div>
     </div>

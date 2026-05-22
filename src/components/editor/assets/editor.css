@@ -47,6 +47,13 @@
   border-color: transparent !important;
 }
 
+.editorRefs .ProseMirror video,
+.editorRefs .ProseMirror audio {
+  display: block;
+  max-width: 100%;
+  margin: 8px 0;
+}
+
 .editor-toolbar .ant-select-selector {
   border: none !important;
   box-shadow: none !important;

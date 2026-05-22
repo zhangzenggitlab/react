@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { Tooltip } from 'antd'
 
 interface ToolbarButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean
@@ -6,7 +7,9 @@ interface ToolbarButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function ToolbarButton({ active = false, icon, className = '', children, style, ...rest }: ToolbarButtonProps) {
-  return (
+  const { title, ...buttonProps } = rest
+
+  const button = (
     <button
       type="button"
       className={`editor-toolbar-button inline-flex h-8 min-w-8 items-center justify-center rounded px-2 text-sm transition ${
@@ -23,9 +26,19 @@ export function ToolbarButton({ active = false, icon, className = '', children, 
           : {}),
         ...style,
       }}
-      {...rest}
+      {...buttonProps}
     >
       {icon ?? children}
     </button>
+  )
+
+  if (!title) {
+    return button
+  }
+
+  return (
+    <Tooltip title={title} placement="bottom">
+      <span className="inline-flex">{button}</span>
+    </Tooltip>
   )
 }
