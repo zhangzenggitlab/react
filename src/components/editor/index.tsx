@@ -32,14 +32,52 @@ import {
   InsertVideo,
   InsertAudio,
   InsertTable,
+  InsertDivider,
 } from './toolbar/actions'
 
-export const Editor = () => {
+export interface EditorRef {
+  getEditor: () => TiptapEditor | null
+}
+
+interface EditorProps {
+  content?: string
+  onEditorReady?: (editor: TiptapEditor) => void
+}
+
+export const Editor = React.forwardRef<EditorRef, EditorProps>(({ content = '', onEditorReady }, ref) => {
   const editorRootRef = React.useRef<HTMLDivElement>(null)
   const editorElementRef = React.useRef<HTMLDivElement>(null)
+  const contentRef = React.useRef(content)
+  const onEditorReadyRef = React.useRef(onEditorReady)
 
   const [editorInstance, setEditorInstance] = React.useState<TiptapEditor | null>(null)
   const [, forceUpdate] = React.useState(0)
+
+  React.useImperativeHandle(
+    ref,
+    () => ({
+      getEditor: () => editorInstance,
+    }),
+    [editorInstance],
+  )
+
+  React.useEffect(() => {
+    contentRef.current = content
+  }, [content])
+
+  React.useEffect(() => {
+    onEditorReadyRef.current = onEditorReady
+  }, [onEditorReady])
+
+  React.useEffect(() => {
+    if (!editorInstance) return
+
+    const nextContent = content ?? ''
+    // Avoid resetting selection/history when incoming content is unchanged.
+    if (editorInstance.getHTML() === nextContent) return
+
+    editorInstance.commands.setContent(nextContent, { emitUpdate: false })
+  }, [content, editorInstance])
 
   React.useEffect(() => {
     const editorInstance = new TiptapEditor({
@@ -48,7 +86,6 @@ export const Editor = () => {
         Undo,
         Redo,
         FormatPainter,
-
         Font,
         Text,
         Heading,
@@ -73,12 +110,14 @@ export const Editor = () => {
         InsertImage,
         InsertVideo,
         InsertAudio,
+        InsertDivider,
         InsertTable,
       ],
-      content: '',
+      content: contentRef.current,
     })
 
     setEditorInstance(editorInstance)
+    onEditorReadyRef.current?.(editorInstance)
     const handleChange = () => {
       forceUpdate((value) => value + 1)
     }
@@ -93,7 +132,7 @@ export const Editor = () => {
   }, [])
 
   return (
-    <div ref={editorRootRef} className="relative rounded-md border border-gray-100 bg-white overflow-auto">
+    <div ref={editorRootRef} className="relative rounded-md border border-gray-100 bg-white">
       {editorInstance ? <EditorToolbar editor={editorInstance} /> : null}
       {editorInstance ? <TableFloatingMenu editor={editorInstance} containerRef={editorRootRef} /> : null}
       {editorInstance ? (
@@ -118,4 +157,6 @@ export const Editor = () => {
       <div ref={editorElementRef} className="editorRefs p-4"></div>
     </div>
   )
-}
+})
+
+Editor.displayName = 'Editor'

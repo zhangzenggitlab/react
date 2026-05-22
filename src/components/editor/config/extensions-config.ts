@@ -1,6 +1,7 @@
 import { Extension, Node, ResizableNodeView, mergeAttributes } from '@tiptap/core'
 import FontFamily from '@tiptap/extension-font-family'
 import Highlight from '@tiptap/extension-highlight'
+import HorizontalRule from '@tiptap/extension-horizontal-rule'
 import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
 import Subscript from '@tiptap/extension-subscript'
@@ -64,6 +65,47 @@ export const UnderlineExtension = Underline
 
 export const HighlightExtension = Highlight.configure({
   multicolor: true,
+})
+
+export const DividerExtension = HorizontalRule.extend({
+  addAttributes() {
+    return {
+      dividerWidth: {
+        default: '100%',
+        parseHTML: (element) => element.getAttribute('data-divider-width') ?? element.style.width ?? '100%',
+      },
+      dividerHeight: {
+        default: '1px',
+        parseHTML: (element) =>
+          element.getAttribute('data-divider-height') ?? element.style.borderTopWidth ?? element.style.height ?? '1px',
+      },
+      dividerColor: {
+        default: '#e5e7eb',
+        parseHTML: (element) =>
+          element.getAttribute('data-divider-color') ?? element.style.borderTopColor ?? element.style.backgroundColor ?? '#e5e7eb',
+      },
+    }
+  },
+  renderHTML({ HTMLAttributes }) {
+    const attrs = HTMLAttributes as {
+      dividerWidth?: string
+      dividerHeight?: string
+      dividerColor?: string
+    }
+    const width = attrs.dividerWidth ?? '100%'
+    const height = attrs.dividerHeight ?? '1px'
+    const color = attrs.dividerColor ?? '#e5e7eb'
+
+    return [
+      'hr',
+      mergeAttributes(this.options.HTMLAttributes, {
+        'data-divider-width': width,
+        'data-divider-height': height,
+        'data-divider-color': color,
+        style: `border: none; border-top: ${height} solid ${color}; width: ${width}; margin: 1em auto;`,
+      }),
+    ]
+  },
 })
 
 export const LinkExtension = Link.configure({

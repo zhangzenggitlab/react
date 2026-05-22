@@ -22,6 +22,7 @@ export class Editor extends TiptapEditor {
       extensions: [
         StarterKit.configure({
           dropcursor: false,
+          horizontalRule: false,
         }),
         Dropcursor.configure({
           color: '#9ca3af',
