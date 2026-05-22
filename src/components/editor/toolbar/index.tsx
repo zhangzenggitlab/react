@@ -8,7 +8,7 @@ function ToolbarActionItem({ editor, render }: { editor: Editor; render: (editor
 
 export default function EditorToolbar({ editor }: { editor: Editor }) {
   return (
-    <div className="editor-toolbar border-b border-gray-100 px-3 py-2 sticky top-0 bg-white z-10">
+    <div className="editor-toolbar border-b border-gray-100 px-3 py-2 sticky top-0 bg-white z-10 shadow-sm">
       <div className="flex flex-wrap items-center gap-1">
         {editor.toolbarButtons?.map((render, index) => (
           <div key={`toolbar-button-${index}`}>

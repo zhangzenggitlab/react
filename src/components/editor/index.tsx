@@ -33,6 +33,7 @@ import {
   InsertAudio,
   InsertTable,
   InsertDivider,
+  DocumentTransfer,
 } from './toolbar/actions'
 
 export interface EditorRef {
@@ -112,6 +113,7 @@ export const Editor = React.forwardRef<EditorRef, EditorProps>(({ content = '', 
         InsertAudio,
         InsertDivider,
         InsertTable,
+        DocumentTransfer,
       ],
       content: contentRef.current,
     })
