@@ -24,7 +24,7 @@ export default function CmsDetailsPage() {
         title="内容详情"
         titleBlock
         rightNodes={
-          <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/cms')}>
+          <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/cms/content/list')}>
             返回列表
           </Button>
         }

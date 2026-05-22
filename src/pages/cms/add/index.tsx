@@ -114,7 +114,7 @@ export default function CmsAddPage() {
   async function handleSubmit(payload: CmsSubmitPayload) {
     console.log(isEditMode ? '编辑文档参数' : '新增文档参数', isEditMode ? { id, ...payload } : payload)
     message.success(isEditMode ? '编辑成功（演示）' : '新增成功（演示）')
-    navigate('/cms')
+    navigate('/cms/content/list')
   }
 
   return (

@@ -79,12 +79,12 @@ export default function CmsPage() {
       width: 200,
       render: (_value: unknown, record: CmsArticle) => (
         <div className="flex items-center gap-2">
-          <BasePreviewLink to={`/cms/details/${record.id}`}>
+          <BasePreviewLink to={`/cms/content/details/${record.id}`}>
             <Button type="link" size="small">
               查看
             </Button>
           </BasePreviewLink>
-          <Button type="link" size="small" onClick={() => navigate(`/cms/edit/${record.id}`)}>
+          <Button type="link" size="small" onClick={() => navigate(`/cms/content/edit/${record.id}`)}>
             编辑
           </Button>
           <Popconfirm title="确认删除该内容吗？" onConfirm={() => onDelete(record)}>
@@ -115,7 +115,7 @@ export default function CmsPage() {
 
       <Panel.Item
         title={
-          <Button type="primary" onClick={() => navigate('/cms/add')}>
+          <Button type="primary" onClick={() => navigate('/cms/content/add')}>
             + 新 增
           </Button>
         }
