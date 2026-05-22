@@ -93,12 +93,9 @@ export function InsertAudio(editor: Editor) {
       }
     >
       <ToolbarButton
-        className="h-auto min-h-[52px] w-[52px] flex-col gap-1 rounded-md border border-transparent px-1.5 py-1 text-gray-700 hover:border-gray-200 hover:bg-gray-50"
+        icon={<img src={audio.default} alt="audio" className="w-4 h-4" />}
         title="音频"
-      >
-        <img src={audio.default} alt="audio" className="h-5 w-5 object-contain" />
-        <span className="text-[11px] font-medium leading-none">音频</span>
-      </ToolbarButton>
+      />
     </Popover>
   )
 }

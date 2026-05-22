@@ -1,10 +1,14 @@
-import { Extension, Node, mergeAttributes } from '@tiptap/core'
+import { Extension, Node, ResizableNodeView, mergeAttributes } from '@tiptap/core'
 import FontFamily from '@tiptap/extension-font-family'
 import Highlight from '@tiptap/extension-highlight'
 import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
 import Subscript from '@tiptap/extension-subscript'
 import Superscript from '@tiptap/extension-superscript'
+import { Table } from '@tiptap/extension-table'
+import TableCell from '@tiptap/extension-table-cell'
+import TableHeader from '@tiptap/extension-table-header'
+import TableRow from '@tiptap/extension-table-row'
 import TextAlign from '@tiptap/extension-text-align'
 import { Color, FontSize, TextStyle } from '@tiptap/extension-text-style'
 import Underline from '@tiptap/extension-underline'
@@ -96,6 +100,103 @@ export const ImageExtension = Image.extend({
       },
     }
   },
+  addNodeView() {
+    const editor = this.editor
+
+    function parseDimension(value: unknown): number | null {
+      if (typeof value === 'number') {
+        return Number.isFinite(value) && value > 0 ? value : null
+      }
+
+      if (typeof value === 'string' && value.trim() !== '') {
+        const parsed = Number.parseFloat(value)
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : null
+      }
+
+      return null
+    }
+
+    function applyElementSize(element: HTMLElement, width: number | null, height: number | null) {
+      if (width) {
+        element.style.width = `${Math.round(width)}px`
+      } else {
+        element.style.removeProperty('width')
+      }
+
+      if (height) {
+        element.style.height = `${Math.round(height)}px`
+      } else {
+        element.style.removeProperty('height')
+      }
+    }
+
+    return ({ node, getPos, HTMLAttributes }) => {
+      const image = document.createElement('img')
+
+      Object.entries(HTMLAttributes).forEach(([key, value]) => {
+        if (value == null) {
+          return
+        }
+        if (key === 'width' || key === 'height') {
+          return
+        }
+        image.setAttribute(key, String(value))
+      })
+
+      applyElementSize(image, parseDimension(node.attrs.width), parseDimension(node.attrs.height))
+      image.style.maxWidth = '100%'
+      image.style.display = 'block'
+
+      return new ResizableNodeView({
+        editor,
+        element: image,
+        node,
+        getPos,
+        onResize: (width, height) => {
+          applyElementSize(image, width, height)
+        },
+        onCommit: (width, height) => {
+          const pos = getPos()
+          if (pos === undefined) {
+            return
+          }
+
+          editor.commands.updateAttributes('image', {
+            width: Math.round(width),
+            height: Math.round(height),
+          })
+        },
+        onUpdate: (updatedNode) => {
+          if (updatedNode.type !== node.type) {
+            return false
+          }
+
+          Object.entries(updatedNode.attrs).forEach(([key, value]) => {
+            if (value == null || key === 'width' || key === 'height') {
+              image.removeAttribute(key)
+              return
+            }
+            image.setAttribute(key, String(value))
+          })
+
+          applyElementSize(image, parseDimension(updatedNode.attrs.width), parseDimension(updatedNode.attrs.height))
+          return true
+        },
+        options: {
+          min: {
+            width: 60,
+            height: 60,
+          },
+          className: {
+            container: 'editor-resize-container',
+            wrapper: 'editor-resize-wrapper',
+            handle: 'editor-resize-handle',
+            resizing: 'editor-resizing',
+          },
+        },
+      })
+    }
+  },
 }).configure({
   allowBase64: true,
 })
@@ -143,6 +244,126 @@ export const VideoExtension = Node.create({
     }
     return ['video', mergeAttributes(attrs)]
   },
+  addNodeView() {
+    const editor = this.editor
+
+    function parseDimension(value: unknown): number | null {
+      if (typeof value === 'number') {
+        return Number.isFinite(value) && value > 0 ? value : null
+      }
+
+      if (typeof value === 'string' && value.trim() !== '') {
+        const parsed = Number.parseFloat(value)
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : null
+      }
+
+      return null
+    }
+
+    function applyElementSize(element: HTMLElement, width: number | null, height: number | null) {
+      if (width) {
+        element.style.width = `${Math.round(width)}px`
+      } else {
+        element.style.removeProperty('width')
+      }
+
+      if (height) {
+        element.style.height = `${Math.round(height)}px`
+      } else {
+        element.style.removeProperty('height')
+      }
+    }
+
+    return ({ node, getPos, HTMLAttributes }) => {
+      const video = document.createElement('video')
+
+      Object.entries(HTMLAttributes).forEach(([key, value]) => {
+        if (value == null || key === 'width' || key === 'height') {
+          return
+        }
+
+        if (key === 'controls') {
+          if (value) {
+            video.setAttribute('controls', 'controls')
+          }
+          return
+        }
+
+        video.setAttribute(key, String(value))
+      })
+
+      if (!video.hasAttribute('controls')) {
+        video.setAttribute('controls', 'controls')
+      }
+      video.style.display = 'block'
+      video.style.maxWidth = '100%'
+      applyElementSize(video, parseDimension(node.attrs.width), parseDimension(node.attrs.height))
+
+      return new ResizableNodeView({
+        editor,
+        element: video,
+        node,
+        getPos,
+        onResize: (width, height) => {
+          applyElementSize(video, width, height)
+        },
+        onCommit: (width, height) => {
+          const pos = getPos()
+          if (pos === undefined) {
+            return
+          }
+
+          editor.commands.updateAttributes('video', {
+            width: Math.round(width),
+            height: Math.round(height),
+          })
+        },
+        onUpdate: (updatedNode) => {
+          if (updatedNode.type !== node.type) {
+            return false
+          }
+
+          Object.entries(updatedNode.attrs).forEach(([key, value]) => {
+            if (key === 'width' || key === 'height') {
+              return
+            }
+
+            if (key === 'controls') {
+              if (value) {
+                video.setAttribute('controls', 'controls')
+              } else {
+                video.removeAttribute('controls')
+              }
+              return
+            }
+
+            if (value == null) {
+              video.removeAttribute(key)
+              return
+            }
+
+            video.setAttribute(key, String(value))
+          })
+
+          applyElementSize(video, parseDimension(updatedNode.attrs.width), parseDimension(updatedNode.attrs.height))
+          return true
+        },
+        options: {
+          min: {
+            width: 160,
+            height: 90,
+          },
+          preserveAspectRatio: true,
+          className: {
+            container: 'editor-resize-container',
+            wrapper: 'editor-resize-wrapper',
+            handle: 'editor-resize-handle',
+            resizing: 'editor-resizing',
+          },
+        },
+      })
+    }
+  },
 })
 
 export const AudioExtension = Node.create({
@@ -179,6 +400,17 @@ export const AudioExtension = Node.create({
     return ['audio', mergeAttributes(attrs)]
   },
 })
+
+export const TableExtension = Table.configure({
+  resizable: true,
+  allowTableNodeSelection: true,
+})
+
+export const TableRowExtension = TableRow
+
+export const TableCellExtension = TableCell
+
+export const TableHeaderExtension = TableHeader
 
 export const TextAlignExtension = TextAlign.configure({
   types: ['paragraph', 'heading'],

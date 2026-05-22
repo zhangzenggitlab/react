@@ -9,6 +9,9 @@ export interface EditorOptionsType extends Partial<Omit<TiptapEditorOptions, 'ex
   /** 扩展 */
   extensions?: Extensions
 
+  /** 工具栏按钮 */
+  toolbarButtons?: ((editor: Editor) => React.ReactNode)[]
+
   /** 开始工具栏按钮 */
   startToolbarButtons?: ((editor: Editor) => React.ReactNode)[]
   /** 插入工具栏按钮 */

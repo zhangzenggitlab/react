@@ -1,6 +1,8 @@
 import React from 'react'
+import DragHandle from '@tiptap/extension-drag-handle-react'
 import './assets/editor.css'
 
+import { TableFloatingMenu } from './components/table-floating-menu'
 import { Editor as TiptapEditor } from './core/editor'
 import EditorToolbar from './toolbar'
 import {
@@ -20,6 +22,7 @@ import {
   Highlight,
   FontColor,
   FontBackground,
+  FormatPainter,
   Link,
   Superscript,
   Subscript,
@@ -28,9 +31,11 @@ import {
   Image as InsertImage,
   InsertVideo,
   InsertAudio,
+  InsertTable,
 } from './toolbar/actions'
 
 export const Editor = () => {
+  const editorRootRef = React.useRef<HTMLDivElement>(null)
   const editorElementRef = React.useRef<HTMLDivElement>(null)
 
   const [editorInstance, setEditorInstance] = React.useState<TiptapEditor | null>(null)
@@ -39,9 +44,11 @@ export const Editor = () => {
   React.useEffect(() => {
     const editorInstance = new TiptapEditor({
       element: editorElementRef.current,
-      startToolbarButtons: [
+      toolbarButtons: [
         Undo,
         Redo,
+        FormatPainter,
+
         Font,
         Text,
         Heading,
@@ -61,9 +68,14 @@ export const Editor = () => {
 
         LineHeight,
         ParagraphSpacing,
+        () => <span className="mx-1 h-5 w-px bg-gray-200" aria-hidden="true" />,
+        InsertLink,
+        InsertImage,
+        InsertVideo,
+        InsertAudio,
+        InsertTable,
       ],
-      insertToolbarButtons: [InsertLink, InsertImage, InsertVideo, InsertAudio],
-      content: '<h1>Hello, world!</h1>',
+      content: '',
     })
 
     setEditorInstance(editorInstance)
@@ -81,9 +93,29 @@ export const Editor = () => {
   }, [])
 
   return (
-    <div className="bg-white p-2 rounded-md shadow-md">
+    <div ref={editorRootRef} className="relative rounded-md border border-gray-100 bg-white overflow-auto">
       {editorInstance ? <EditorToolbar editor={editorInstance} /> : null}
-      <div ref={editorElementRef} className="editorRefs"></div>
+      {editorInstance ? <TableFloatingMenu editor={editorInstance} containerRef={editorRootRef} /> : null}
+      {editorInstance ? (
+        <DragHandle
+          editor={editorInstance}
+          nested
+          computePositionConfig={{
+            placement: 'left-start',
+            strategy: 'absolute',
+          }}
+        >
+          <div className="editor-drag-handle" aria-label="拖动块内容">
+            <span className="editor-drag-handle-dot" />
+            <span className="editor-drag-handle-dot" />
+            <span className="editor-drag-handle-dot" />
+            <span className="editor-drag-handle-dot" />
+            <span className="editor-drag-handle-dot" />
+            <span className="editor-drag-handle-dot" />
+          </div>
+        </DragHandle>
+      ) : null}
+      <div ref={editorElementRef} className="editorRefs p-4"></div>
     </div>
   )
 }

@@ -259,12 +259,9 @@ export function Image(editor: Editor) {
     >
       <ToolbarButton
         active={isImageActive}
-        className="h-auto min-h-[52px] w-[52px] flex-col gap-1 rounded-md border border-transparent px-1.5 py-1 text-gray-700 hover:border-gray-200 hover:bg-gray-50"
+        icon={<img src={image.default} alt="image" className="w-4 h-4" />}
         title="图片"
-      >
-        <img src={image.default} alt="image" className="h-5 w-5 object-contain" />
-        <span className="text-[11px] font-medium leading-none">图片</span>
-      </ToolbarButton>
+      />
     </Popover>
   )
 }
