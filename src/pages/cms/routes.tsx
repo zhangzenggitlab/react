@@ -11,56 +11,41 @@ const routes: RouterConfig[] = [
     },
     children: [
       {
-        title: '内容管理',
-        name: 'cms-content',
-        path: '/cms/content',
+        title: '内容列表',
+        name: 'cms-content-list',
+        path: '/cms/content/list',
+        component: () => import('@/pages/cms'),
+        drawer: [{ name: 'cms-content-details' }],
         children: [
           {
-            title: '内容列表',
-            name: 'cms-content-list',
-            path: '/cms/content/list',
-            component: () => import('@/pages/cms'),
-            drawer: [{ name: 'cms-content-details' }],
-            children: [
-              {
-                title: '内容详情',
-                name: 'cms-content-details',
-                path: '/cms/content/details/:id',
-                component: () => import('@/pages/cms/details'),
-                meta: {
-                  hideMenu: true,
-                },
-              },
-            ],
-          },
-          {
-            title: '新增内容',
-            name: 'cms-content-add',
-            path: '/cms/content/add',
-            component: () => import('@/pages/cms/add'),
-          },
-          {
-            title: '草稿箱',
-            name: 'cms-content-draft',
-            path: '/cms/content/draft',
-            component: () => import('@/pages/cms/content/draft'),
-          },
-          {
-            title: '回收站',
-            name: 'cms-content-recycle',
-            path: '/cms/content/recycle',
-            component: () => import('@/pages/cms/content/recycle'),
-          },
-          {
-            title: '编辑内容',
-            name: 'cms-content-edit',
-            path: '/cms/content/edit/:id',
-            component: () => import('@/pages/cms/add'),
+            title: '内容详情',
+            name: 'cms-content-details',
+            path: '/cms/content/details/:id',
+            component: () => import('@/pages/cms/details'),
             meta: {
               hideMenu: true,
             },
           },
         ],
+      },
+      {
+        title: '新增内容',
+        name: 'cms-content-add',
+        path: '/cms/content/add',
+        component: () => import('@/pages/cms/add'),
+        meta: {
+          hideMenu: true,
+        },
+      },
+
+      {
+        title: '编辑内容',
+        name: 'cms-content-edit',
+        path: '/cms/content/edit/:id',
+        component: () => import('@/pages/cms/add'),
+        meta: {
+          hideMenu: true,
+        },
       },
       {
         title: '分类管理',
