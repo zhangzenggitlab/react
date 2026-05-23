@@ -17,8 +17,12 @@ export const router = createBrowserRouter([
   {
     path: '/',
     Component: BaseHome,
-    ErrorBoundary: ErrorPage,
-    children: [{ path: '/permission', Component: Permission }, ...lazyLoad(), { path: '*', Component: NotFound }],
+    children: [
+      {
+        ErrorBoundary: ErrorPage,
+        children: [{ path: '/permission', Component: Permission }, ...lazyLoad(), { path: '*', Component: NotFound }],
+      },
+    ],
   },
 ])
 
