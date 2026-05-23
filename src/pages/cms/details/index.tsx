@@ -1,12 +1,10 @@
-import { ArrowLeftOutlined } from '@ant-design/icons'
 import { Alert, Descriptions, Tag } from 'antd'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 
-import { Button, Editor, Panel } from '@/components'
+import { Editor, Panel } from '@/components'
 import { cmsStatusTagMap, getChannelLabel, getCmsArticleById } from '../define'
 
 export default function CmsDetailsPage() {
-  const navigate = useNavigate()
   const { id } = useParams()
   const article = getCmsArticleById(id)
 
@@ -20,15 +18,7 @@ export default function CmsDetailsPage() {
 
   return (
     <Panel className="flex flex-col gap-4">
-      <Panel.Item
-        title="内容详情"
-        titleBlock
-        rightNodes={
-          <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/cms/content/list')}>
-            返回列表
-          </Button>
-        }
-      >
+      <Panel.Item title="内容详情" titleBlock>
         <Descriptions
           bordered
           size="small"
@@ -42,7 +32,11 @@ export default function CmsDetailsPage() {
             {
               key: 'status',
               label: '状态',
-              children: <Tag color={article.status === 'published' ? 'success' : 'default'}>{cmsStatusTagMap[article.status]}</Tag>,
+              children: (
+                <Tag color={article.status === 'published' ? 'success' : 'default'}>
+                  {cmsStatusTagMap[article.status]}
+                </Tag>
+              ),
             },
             { key: 'top', label: '置顶', children: article.top ? '是' : '否' },
             { key: 'keywords', label: '关键词', children: article.keywords.length ? article.keywords.join('、') : '-' },

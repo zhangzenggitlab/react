@@ -10,11 +10,7 @@ export interface PanelProps extends BaseComponent {
   title?: string | React.ReactNode
 }
 
-interface PanelType extends React.ForwardRefExoticComponent<PanelProps & React.RefAttributes<HTMLDivElement>> {
-  Item: typeof PanelItem
-}
-
-export const Panel = React.forwardRef((props, ref) => {
+function PanelComponent(props: PanelProps) {
   const { fontSizeXL, colorTextHeading } = theme.getDesignToken()
   const { title = '', children = '', loading = false, className = '' } = props
 
@@ -23,7 +19,7 @@ export const Panel = React.forwardRef((props, ref) => {
   }
 
   return (
-    <div className={clsx('panel', className)} ref={ref}>
+    <div className={clsx('panel', className)}>
       {title && (
         <div style={{ color: colorTextHeading, fontSize: fontSizeXL }} className="font-semibold">
           {title}
@@ -32,6 +28,8 @@ export const Panel = React.forwardRef((props, ref) => {
       {children}
     </div>
   )
-}) as PanelType
+}
+
+export const Panel = PanelComponent as typeof PanelComponent & { Item: typeof PanelItem }
 
 Panel.Item = PanelItem

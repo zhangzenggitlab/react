@@ -8,11 +8,10 @@ export * from './modal'
 export * from './filter-form'
 export * from './area-city/area-city'
 export * from './drawer'
-
+export * from './not-found'
+export * from './editor'
 // export * from './skeleton'
 //
 //
 // export * from './tag'
 // export * from './upload/upload'
-// export * from './not-found/not-found'
-export * from './editor'
