@@ -19,7 +19,7 @@ export const lightTheme: ThemeConfig = {
       iconSize: 14,
       itemBorderRadius: 8,
       subMenuItemBorderRadius: 8,
-      itemHeight: 40,
+      itemHeight: 36,
       itemMarginBlock: 4,
 
       collapsedWidth: 64,

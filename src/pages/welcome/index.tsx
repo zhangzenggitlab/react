@@ -49,6 +49,34 @@ export default function DialogDemo() {
   return <Button onClick={() => userDialog.open({ userId: '1001' })}>打开 Dialog</Button>
 }`
 
+const baseFcSnippet = `type BeforeEnterParams = {
+  id?: string
+}
+
+type UserDetailProps = {
+  id: string
+  user: UserItem
+}
+
+const UserDetail: BaseFc<BeforeEnterParams, UserDetailProps> = (props) => {
+  const { user } = props
+
+  return <div>用户名：{user.userName}</div>
+}
+
+UserDetail.beforeEnter = async ({ id }) => {
+  const userId = Number(id)
+  const pageData = await $.api.getUserList({})
+  const user = pageData.list.find((item) => item.id === userId) ?? pageData.list[0]
+
+  return {
+    id: String(user.id),
+    user,
+  }
+}
+
+export default UserDetail`
+
 const keywordSet = new Set(['const', 'type', 'interface', 'import', 'from', 'return'])
 const tokenPattern =
   /(\/\/.*$)|('[^']*'|"[^"]*"|`[^`]*`)|\b(const|type|interface|import|from|return)\b|\b\d+\b|([{}()[\],.:])/gm
@@ -324,7 +352,31 @@ export default function Welcome() {
       </Panel.Item>
 
       <Panel.Item>
-        <Title level={4}>5. Dialog（Modal）用法教程</Title>
+        <Title level={4}>5. BaseFc.beforeEnter 用法教程</Title>
+        <Paragraph>
+          页面组件声明为 <Text code>BaseFc</Text> 后，可以挂载 <Text code>beforeEnter</Text>{' '}
+          方法作为进入页面前的数据加载钩子。路由渲染时会先执行 <Text code>beforeEnter</Text>，
+          等异步数据返回后，再把返回值展开成页面组件的 <Text code>props</Text>。
+        </Paragraph>
+        <Paragraph>
+          <Text code>BaseFc&lt;B, P&gt;</Text> 的 <Text code>B</Text> 表示 <Text code>beforeEnter</Text>{' '}
+          接收的参数类型，当前项目里主要来自路径参数；<Text code>P</Text> 表示{' '}
+          <Text code>beforeEnter</Text> 返回的数据类型，页面可以直接从 <Text code>props</Text> 中读取。
+        </Paragraph>
+        <Card size="small" title="详情页示例">
+          <CodeBlock code={baseFcSnippet} />
+        </Card>
+        <Alert
+          className="mt-3"
+          type="warning"
+          showIcon
+          message="注意"
+          description="当前 LoadingPage 传给 beforeEnter 的是 useParams() 返回的路径参数，例如 /user/:id 中的 id；如果需要 query 参数，需要在 LoadingPage 中额外读取 location.search。"
+        />
+      </Panel.Item>
+
+      <Panel.Item>
+        <Title level={4}>6. Dialog（Modal）用法教程</Title>
         <Paragraph>
           复杂弹窗建议继承 <Text code>BaseModal</Text>，将弹窗配置、前置数据加载和内容渲染拆分到类中，页面里只调用{' '}
           <Text code>open()</Text>。
