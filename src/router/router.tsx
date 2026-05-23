@@ -4,8 +4,8 @@ import BaseLogin from '@/base/login'
 import BaseHome from '@/base/home'
 import { getRouteConfigs } from '@/common/utils/route-config'
 import { LoadingPage } from './loading-page/loading-page'
-import { NotFound } from '@/base/not-found'
-import { ErrorPage } from '@/base/error-page'
+import { NotFound } from '@/components'
+import { ErrorPage } from '@/base/error-boundary'
 import { Permission } from '@/base/permission'
 import { DrawerPage } from './drawer-page'
 
@@ -18,7 +18,7 @@ export const router = createBrowserRouter([
     path: '/',
     Component: BaseHome,
     ErrorBoundary: ErrorPage,
-    children: [{ path: '/*', Component: NotFound }, { path: '/permission', Component: Permission }, ...lazyLoad()],
+    children: [{ path: '/permission', Component: Permission }, ...lazyLoad(), { path: '*', Component: NotFound }],
   },
 ])
 
